@@ -10,6 +10,7 @@
 </head>
 <body>
 <main>
+<div id="bestScore" aria-live="polite">Highest score: 0.0 / 10</div>
 <svg id="stage" viewBox="0 0 400 520" aria-label="Your Christmas tree">
 <defs><linearGradient id="winterSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#09172d"/><stop offset=".58" stop-color="#183653"/><stop offset="1" stop-color="#385a70"/></linearGradient><radialGradient id="moonGlow"><stop stop-color="#dcefff" stop-opacity=".22"/><stop offset="1" stop-color="#dcefff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="520" rx="22" fill="url(#winterSky)"/><circle cx="315" cy="92" r="94" fill="url(#moonGlow)"/>
 <g id="flakes" fill="#fff" opacity=".6"></g>
@@ -20,7 +21,6 @@
 <g id="items"></g>
 </svg>
 <section>
-<div id="bestScore" aria-live="polite">Highest score: 0.0 / 10</div>
 <div id="tray"></div>
 <div class="size-controls" aria-label="Decoration size controls"><div class="size-row"><button id="sizeDown" type="button" aria-label="Make selected decoration smaller" disabled>− Smaller</button><button id="sizeUp" type="button" aria-label="Make selected decoration larger" disabled>＋ Larger</button></div><label for="decorationSize">Selected decoration size</label><input id="decorationSize" type="range" min="40" max="250" value="100" step="5" disabled><output id="decorationSizeValue">100%</output><label for="lightSize">Light bulb size</label><input id="lightSize" type="range" min="40" max="250" value="100" step="5"><output id="lightSizeValue">100%</output></div>
 <p>Tap a decoration, then tap the tree, or drag it on. Drag one off the picture to remove it.</p>
