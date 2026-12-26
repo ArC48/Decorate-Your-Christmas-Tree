@@ -90,40 +90,88 @@ function applyLightSize(value){
 }
 $('lightSize').addEventListener('input',e=>applyLightSize(e.target.value));
 const inTree=d=>[[60,200,70],[130,310,105],[220,440,152]].some(([a,b,w])=>d.y>=a-8&&d.y<=b+8&&Math.abs(d.x-200)<=w*(d.y-a)/(b-a)+12);
-$('rate').onclick=()=>{
+const clamp=(v,a=0,b=10)=>Math.max(a,Math.min(b,v));
+const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0;
+function judgeTree(){
   const on=items.filter(d=>!d.top&&inTree(d)),n=on.length;
   const share=f=>n?on.filter(f).length/n:0;
-  const full=n<18?n/18*10:n<=35?10:Math.max(3,10-(n-35)/3);
-  const level=Math.abs(share(d=>d.y<200)-.18)+Math.abs(share(d=>d.y>=200&&d.y<310)-.34)+Math.abs(share(d=>d.y>=310)-.48);
-  const balance=Math.min(1,n/8)*Math.max(0,10-Math.abs(share(d=>d.x<200)-.5)*10-level*5);
-  const spacing=Math.min(1,n/8)*10*(1-share(d=>on.some(o=>o!==d&&Math.hypot(o.x-d.x,o.y-d.y)<20)));
-  const variety=Math.min(10,new Set(on.map(d=>d.t)).size*2);
+  const fullness=n===0?0:n<10?n*.48:n<22?4.8+(n-10)*.43:n<=30?9.96-(n-22)*.005:Math.max(3.5,9.92-(n-30)*.42);
+
+  // Each ornament seeks a partner at its mirrored position across the tree's center.
+  const symmetry=n<2?0:avg(on.map(d=>{
+    let nearest=Infinity;
+    on.forEach(o=>{if(o===d)return;const dx=(d.x+o.x)-400,dy=d.y-o.y;nearest=Math.min(nearest,Math.hypot(dx,dy))});
+    return Math.exp(-nearest/48)*10;
+  }));
+
+  // A centered visual mass matters more than merely having equal counts on both sides.
+  const weighted=on.map(d=>({x:d.x,y:d.y,w:(d.s||1)*(d.t==='present'?1.5:1)}));
+  const totalWeight=weighted.reduce((a,d)=>a+d.w,0)||1;
+  const cx=weighted.reduce((a,d)=>a+d.x*d.w,0)/totalWeight;
+  const cy=weighted.reduce((a,d)=>a+d.y*d.w,0)/totalWeight;
+  const balance=clamp(10-Math.abs(cx-200)*.105-Math.abs(cy-275)*.018);
+
+  // Measure coverage across three height bands and five horizontal columns.
+  const cells=new Set(on.map(d=>{
+    const band=d.y<190?0:d.y<310?1:2;
+    const col=Math.max(0,Math.min(4,Math.floor(d.x/80)));
+    return band+':'+col;
+  }));
+  const distribution=clamp((cells.size/12)*10)*(n<9?n/9:1);
+
+  // Penalize overlaps, while also rewarding a consistent breathing room between ornaments.
+  let collisions=0,closePairs=0,pairs=0,spacingValues=[];
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+    const d=Math.hypot(on[i].x-on[j].x,on[i].y-on[j].y);
+    const minGap=24*((on[i].s||1)+(on[j].s||1))/2;
+    pairs++;
+    if(d<minGap)collisions+=Math.pow((minGap-d)/minGap,2);
+    if(d<34)closePairs++;
+    spacingValues.push(d);
+  }
+  const collisionPenalty=pairs?Math.min(5,collisions/Math.max(1,n)*5):0;
+  const spacing=clamp(10-collisionPenalty-(pairs?closePairs/pairs*2:0));
+
+  // A restrained palette looks more intentional than using every available color.
+  const colorCounts={};
+  on.forEach(d=>{if(balls[d.t])colorCounts[d.t]=(colorCounts[d.t]||0)+1});
+  const palette=Object.keys(colorCounts);
+  const paletteScore=palette.length===0?6:palette.length<=4?9.5:Math.max(4.5,9.5-(palette.length-4)*1.15);
+  const colorBalance=palette.length>1?clamp(10-(Math.max(...Object.values(colorCounts))/n)*5):7;
+  const colorHarmony=paletteScore*.7+colorBalance*.3;
+
+  const variety=clamp(new Set(on.map(d=>d.t)).size*1.35);
   const gifts=items.filter(d=>d.t==='present'&&d.y>410).length;
   let magic=0;const missing=[];
-  [[items.some(d=>d.top),4,'a star, angel or crown on the very top'],[shown('lights'),2.5,'lights'],[shown('garland'),1.5,'a garland'],[gifts>=2,2,'two presents underneath']]
+  [[items.some(d=>d.top),3,'a centered topper'],[shown('lights'),2,'lights'],[shown('garland'),1.5,'garland'],[gifts>=2,1.5,'two presents under the tree'],[n>=16,2,'more ornaments on the branches']]
     .forEach(([ok,v,name])=>ok?magic+=v:missing.push(name));
+
   const floating=items.filter(d=>!d.top&&!inTree(d)&&d.y<430).length;
   const rows=[
-    ['Fullness',full,.25,n<18?'Add more decorations. About 18 to 35 looks full.':'Take a few off so the branches can breathe.'],
-    ['Balance',balance,.2,'Spread things evenly: left and right, top and bottom.'],
-    ['Spacing',spacing,.15,'Give each decoration some room instead of piling them up.'],
-    ['Variety',variety,.15,'Use at least five kinds of decoration.'],
-    ['Magic',magic,.25,'Add '+missing.join(', ')+'.']];
-  const score=Math.max(0,rows.reduce((s,r)=>s+r[1]*r[2],0)-Math.min(2,floating*.3));
+    ['Fullness',fullness,.15,n<18?'Add more ornaments, but avoid crowding.':'The tree has a good amount of decoration.'],
+    ['Symmetry',symmetry,.22,'Pair ornaments across the center line and keep them at similar heights.'],
+    ['Visual balance',balance,.16,'Move visual weight toward the center and balance the left and right sides.'],
+    ['Coverage',distribution,.14,'Spread decorations across the upper, middle and lower branches.'],
+    ['Spacing',spacing,.12,'Avoid overlaps and leave consistent space between ornaments.'],
+    ['Color harmony',colorHarmony,.08,'Use a smaller, more deliberate color palette.'],
+    ['Variety',variety,.05,'Mix a few different ornament types without making the tree chaotic.'],
+    ['Festive details',magic,.08,'Add '+missing.join(', ')+'.']];
+  const score=clamp(rows.reduce((sum,r)=>sum+r[1]*r[2],0)-Math.min(1.8,floating*.35));
   const ratedScore=Number(score.toFixed(1));
   const isNewHighestScore=ratedScore>bestScore;
   if(isNewHighestScore){bestScore=ratedScore;try{localStorage.setItem(BEST_SCORE_KEY,bestScore.toFixed(1))}catch(e){}}
   renderBestScore();
-  const title=score>=9?'Santa’s new favorite tree':score>=7.5?'A living room champion':score>=5.5?'Jolly, and getting there':score>=3?'The elves see potential':'A very bare tree';
+  const title=score>=9?'A masterpiece worthy of the North Pole':score>=8?'An exceptional Christmas tree':score>=7?'A beautifully decorated tree':score>=5?'A festive work in progress':score>=3?'The elves have some notes':'A tree waiting for its magic';
   const stars=Math.round(score/2),worst=[...rows].sort((a,b)=>a[1]-b[1])[0];
-  let tip=worst[1]>=9?'Nothing big to fix. Step back and admire it.':worst[3];
-  if(floating)tip+=' Some decorations are floating in the sky, which costs points.';
+  let tip=worst[1]>=9?'Beautifully done. Only tiny refinements remain.':worst[3];
+  if(floating)tip+=' Decorations outside the tree cost points.';
   $('result').innerHTML=`${isNewHighestScore?'<div class="new-record">🏆 New highest score!</div>':''}<h2>${title}</h2><div style="font-size:3rem">${ratedScore.toFixed(1)}<small style="font-size:1rem"> / 10</small></div><div style="color:#e5a50a;font-size:1.8rem">${'★'.repeat(stars)+'☆'.repeat(5-stars)}</div>${rows.map(r=>`<div class="bar"><span>${r[0]}</span><span><i style="width:${r[1]*10}%"></i></span><span>${Math.round(r[1])}</span></div>`).join('')}<p>${tip}</p><div class="row"><button id="keep">Keep decorating</button><button id="again">New tree</button><button id="share">Share my tree</button></div>`;
-  $('share').onclick=()=>shareTree(score.toFixed(1),title);
+  $('share').onclick=()=>shareTree(ratedScore.toFixed(1),title);
   $('keep').onclick=()=>$('result').close();
   $('again').onclick=()=>{clearTree();toggle('lights',false);toggle('garland',false);$('result').close()};
   $('result').showModal();
-};
+}
+$('rate').onclick=judgeTree;
 const dl=window.claude?claude.use('downloads'):Promise.resolve(null);
 const SITE=window.claude?'https://claude.ai/artifact/NVemXjf5PRc8ptnTjCX6BW':location.href.split('#')[0];
 function picture(score,title){
