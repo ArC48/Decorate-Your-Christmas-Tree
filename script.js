@@ -13,7 +13,7 @@ const translations={
 'A masterpiece worthy of the North Pole':'ჩრდილოეთ პოლუსის ღირსი შედევრი','An exceptional Christmas tree':'გამორჩეულად ლამაზი ნაძვის ხე','A beautifully decorated tree':'შესანიშნავად მორთული ნაძვის ხე','A festive work in progress':'საშობაო სილამაზე ჯერ კიდევ იქმნება','The elves have some notes':'ელფებს რამდენიმე შენიშვნა აქვთ','A tree waiting for its magic':'ნაძვის ხე თავის ჯადოსნობას ელოდება',
 '🏆 New highest score!':'🏆 ახალი რეკორდი!','Keep decorating':'გააგრძელე მორთვა','New tree':'ახალი ნაძვის ხე','Share my tree':'გააზიარე ჩემი ნაძვის ხე',
 'Share your tree':'გააზიარე შენი ნაძვის ხე','Choose an app below. Instagram and Messenger may require you to save the picture and attach it in the app.':'აირჩიე სასურველი აპლიკაცია. Instagram-სა და Messenger-ში შესაძლოა სურათის შენახვა და ხელით მიმაგრება დაგჭირდეს.','Save picture':'სურათის შენახვა','Sharing is unavailable here. Save the picture and attach it in your chosen app.':'გაზიარება მიუწვდომელია. შეინახე სურათი და სასურველ აპლიკაციაში თავად დაამატე.','Your tree link was copied. Save the picture and share it in any app.':'ნაძვის ხის ბმული დაკოპირდა. შეინახე სურათი და გააზიარე სასურველ აპლიკაციაში.','The picture could not be made. Take a screenshot instead.':'სურათის შექმნა ვერ მოხერხდა. ამის ნაცვლად გადაიღე ეკრანის სურათი.',
-'Facebook':'Facebook','Messenger':'Messenger','Instagram':'Instagram','WhatsApp':'WhatsApp','Other sharing options':'გაზიარების სხვა ვარიანტები','Other':'სხვა',
+'Facebook':'Facebook','Messenger':'Messenger','Instagram':'Instagram','WhatsApp':'WhatsApp','Share':'გაზიარება','Other':'სხვა',
 'Your Christmas tree':'შენი საშობაო ნაძვის ხე','My Christmas tree':'ჩემი საშობაო ნაძვის ხე'
 };
 let lang='en';
@@ -279,7 +279,7 @@ async function shareTree(score,title){
   if(!pic){$('result').querySelector('p').textContent=T('The picture could not be made. Take a screenshot instead.');return}
   const {blob,url}=pic;
   const message=lang==='ka'?`ჩემმა ნაძვის ხემ ${score}/10 ქულა მიიღო. შენ უკეთესს შეძლებ?`:`My Christmas tree scored ${score}/10. Can you beat it?`;
-  $('result').innerHTML=`<h2>${T('Share your tree')}</h2><img src="${url}" alt="${T('Your Christmas tree')}"><p id="note">${T('Choose an app below. Instagram and Messenger may require you to save the picture and attach it in the app.')}</p><div class="row"><button id="nativeShare">${T('Other sharing options')}</button><button id="saveImg">${T('Save picture')}</button><button id="back">${T('Keep decorating')}</button></div>`;
+  $('result').innerHTML=`<h2>${T('Share your tree')}</h2><img src="${url}" alt="${T('Your Christmas tree')}"><p id="note">${T('Choose an app below. Instagram and Messenger may require you to save the picture and attach it in the app.')}</p><div class="row"><button id="nativeShare">${T('Share')}</button><button id="saveImg">${T('Save picture')}</button><button id="back">${T('Keep decorating')}</button></div>`;
   $('back').onclick=()=>$('result').close();
   const file=new File([blob],'my-christmas-tree.png',{type:'image/png'}),note=$('note');
   const failed=()=>note.textContent=T('Sharing is unavailable here. Save the picture and attach it in your chosen app.');
