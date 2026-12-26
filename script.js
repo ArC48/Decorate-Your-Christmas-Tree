@@ -1,0 +1,160 @@
+const $=id=>document.getElementById(id),svg=$('stage');
+const balls={red:'#e0273f',gold:'#f5bd2e',blue:'#2f7be0',purple:'#9a52d6',silver:'#cfd8e3',green:'#2fae5a',pink:'#ff6fb5',orange:'#ff8c2e',teal:'#18b8b0',white:'#f4f7fb'};
+const emo={star:'⭐',angel:'👼',bow:'🎀',bell:'🔔',candy:'🍭',cookie:'🍪',stocking:'🧦',snowflake:'❄️',candle:'🕯️',reindeer:'🦌',present:'🎁',teddy:'🧸',heart:'❤️',snowman:'⛄',santa:'🎅',drum:'🥁',train:'🚂',apple:'🍎',penguin:'🐧',donut:'🍩',crown:'👑',dove:'🕊️'};
+const art=t=>balls[t]?`<rect x="-4" y="-17" width="8" height="6" rx="1" fill="#e8d9a0"/><circle r="13" fill="${balls[t]}"/><circle cx="-4" cy="-5" r="3.5" fill="#fff" opacity=".65"/><path d="M-12 4Q0 10 12 4" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>`:`<text text-anchor="middle" dominant-baseline="central" font-size="27">${emo[t]}</text>`;
+let items=[],past=[],sel='red',drag=null;
+const save=()=>past.push(JSON.stringify(items));
+const at=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+function draw(){$('items').innerHTML=items.map((d,i)=>`<g data-i="${i}" class="${d.top?'glow':''}" transform="translate(${d.x} ${d.y}) scale(${d.top?1.8:d.t==='present'?1.7:1})">${art(d.t)}</g>`).join('')}
+function pick(t){sel=t;document.querySelectorAll('#tray button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
+Object.keys({...balls,...emo}).forEach(t=>{
+  const b=document.createElement('button');
+  b.dataset.t=t;
+  b.title=balls[t]?t+' ball':t;
+  b.setAttribute('aria-label',b.title);
+  b.innerHTML=`<svg viewBox="-18 -19 36 36">${art(t)}</svg>`;
+  b.onpointerdown=e=>{pick(t);drag={t,x:e.clientX,y:e.clientY}};
+  b.onclick=()=>pick(t);
+  $('tray').append(b);
+});
+svg.onpointerdown=e=>{
+  e.preventDefault();save();
+  const g=e.target.closest('[data-i]'),p=at(e);
+  items.push(g?items.splice(+g.dataset.i,1)[0]:{t:sel,x:p.x,y:p.y});
+  drag={on:true};
+  svg.setPointerCapture(e.pointerId);
+  draw();
+};
+addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(!drag.on){
+    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<10)return;
+    save();items.push({t:drag.t});drag.on=true;
+  }
+  const p=at(e),d=items[items.length-1];
+  d.x=p.x;d.y=p.y;d.top=false;draw();
+});
+function drop(e){
+  if(drag&&drag.on){
+    const r=svg.getBoundingClientRect(),d=items[items.length-1];
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)items.pop();
+    else if(['star','angel','crown'].includes(d.t)&&Math.hypot(d.x-200,d.y-60)<45){
+      items=items.filter(o=>o===d||!o.top);
+      d.x=200;d.y=56;d.top=true;
+    }
+    draw();
+  }
+  drag=null;
+}
+addEventListener('pointerup',drop);
+addEventListener('pointercancel',drop);
+const shown=id=>$(id).getAttribute('display')==='inline';
+function toggle(id,on){$(id).setAttribute('display',on?'inline':'none');$(id+'Btn').setAttribute('aria-pressed',on)}
+['lights','garland'].forEach(id=>$(id+'Btn').onclick=()=>toggle(id,!shown(id)));
+function clearTree(){save();items=[];draw()}
+$('clear').onclick=clearTree;
+$('undo').onclick=()=>{if(past.length){items=JSON.parse(past.pop());draw()}};
+const inTree=d=>[[60,200,70],[130,310,105],[220,440,152]].some(([a,b,w])=>d.y>=a-8&&d.y<=b+8&&Math.abs(d.x-200)<=w*(d.y-a)/(b-a)+12);
+$('rate').onclick=()=>{
+  const on=items.filter(d=>!d.top&&inTree(d)),n=on.length;
+  const share=f=>n?on.filter(f).length/n:0;
+  const full=n<18?n/18*10:n<=35?10:Math.max(3,10-(n-35)/3);
+  const level=Math.abs(share(d=>d.y<200)-.18)+Math.abs(share(d=>d.y>=200&&d.y<310)-.34)+Math.abs(share(d=>d.y>=310)-.48);
+  const balance=Math.min(1,n/8)*Math.max(0,10-Math.abs(share(d=>d.x<200)-.5)*10-level*5);
+  const spacing=Math.min(1,n/8)*10*(1-share(d=>on.some(o=>o!==d&&Math.hypot(o.x-d.x,o.y-d.y)<20)));
+  const variety=Math.min(10,new Set(on.map(d=>d.t)).size*2);
+  const gifts=items.filter(d=>d.t==='present'&&d.y>410).length;
+  let magic=0;const missing=[];
+  [[items.some(d=>d.top),4,'a star, angel or crown on the very top'],[shown('lights'),2.5,'lights'],[shown('garland'),1.5,'a garland'],[gifts>=2,2,'two presents underneath']]
+    .forEach(([ok,v,name])=>ok?magic+=v:missing.push(name));
+  const floating=items.filter(d=>!d.top&&!inTree(d)&&d.y<430).length;
+  const rows=[
+    ['Fullness',full,.25,n<18?'Add more decorations. About 18 to 35 looks full.':'Take a few off so the branches can breathe.'],
+    ['Balance',balance,.2,'Spread things evenly: left and right, top and bottom.'],
+    ['Spacing',spacing,.15,'Give each decoration some room instead of piling them up.'],
+    ['Variety',variety,.15,'Use at least five kinds of decoration.'],
+    ['Magic',magic,.25,'Add '+missing.join(', ')+'.']];
+  const score=Math.max(0,rows.reduce((s,r)=>s+r[1]*r[2],0)-Math.min(2,floating*.3));
+  const title=score>=9?'Santa’s new favorite tree':score>=7.5?'A living room champion':score>=5.5?'Jolly, and getting there':score>=3?'The elves see potential':'A very bare tree';
+  const stars=Math.round(score/2),worst=[...rows].sort((a,b)=>a[1]-b[1])[0];
+  let tip=worst[1]>=9?'Nothing big to fix. Step back and admire it.':worst[3];
+  if(floating)tip+=' Some decorations are floating in the sky, which costs points.';
+  $('result').innerHTML=`<h2>${title}</h2><div style="font-size:3rem">${score.toFixed(1)}<small style="font-size:1rem"> / 10</small></div><div style="color:#e5a50a;font-size:1.8rem">${'★'.repeat(stars)+'☆'.repeat(5-stars)}</div>${rows.map(r=>`<div class="bar"><span>${r[0]}</span><span><i style="width:${r[1]*10}%"></i></span><span>${Math.round(r[1])}</span></div>`).join('')}<p>${tip}</p><div class="row"><button id="keep">Keep decorating</button><button id="again">New tree</button><button id="share">Share my tree</button></div>`;
+  $('share').onclick=()=>shareTree(score.toFixed(1),title);
+  $('keep').onclick=()=>$('result').close();
+  $('again').onclick=()=>{clearTree();toggle('lights',false);toggle('garland',false);$('result').close()};
+  $('result').showModal();
+};
+const dl=window.claude?claude.use('downloads'):Promise.resolve(null);
+const SITE=window.claude?'https://claude.ai/artifact/NVemXjf5PRc8ptnTjCX6BW':location.href.split('#')[0];
+function picture(score,title){
+  return new Promise((res,rej)=>{
+    const copy=svg.cloneNode(true);
+    copy.setAttribute('width',908);copy.setAttribute('height',1180);
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement('canvas');c.width=1080;c.height=1350;
+      const x=c.getContext('2d');
+      x.fillStyle='#0b1224';x.fillRect(0,0,1080,1350);
+      x.drawImage(img,86,16,908,1180);
+      x.textAlign='center';x.fillStyle='#fff';x.font='600 60px Fredoka,system-ui,sans-serif';
+      x.fillText(`My tree scored ${score} out of 10`,540,1262);
+      x.fillStyle='#f5bd2e';x.font='42px Fredoka,system-ui,sans-serif';
+      x.fillText(title,540,1322);
+      c.toBlob(blob=>blob?res({blob,url:c.toDataURL('image/png')}):rej(),'image/png');
+    };
+    img.onerror=rej;
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy));
+  });
+}
+async function shareTree(score,title){
+  const pic=await picture(score,title).catch(()=>null);
+  if(!pic){$('result').querySelector('p').textContent='The picture could not be made. Take a screenshot instead.';return}
+  const {blob,url}=pic;
+  const text=`My Christmas tree scored ${score}/10. Can you beat it?`,u=encodeURIComponent(SITE),t=encodeURIComponent(text);
+  const links={WhatsApp:`https://wa.me/?text=${t}%20${u}`,Facebook:`https://www.facebook.com/sharer/sharer.php?u=${u}`,X:`https://twitter.com/intent/tweet?text=${t}&url=${u}`,Telegram:`https://t.me/share/url?url=${u}&text=${t}`};
+  $('result').innerHTML=`<h2>Share your tree</h2><img src="${url}" alt="Your decorated tree with its score"><p id="note">Press and hold (or right-click) the picture to save it, then add it to your post.</p><div class="row"><button id="send" hidden>Share picture</button><button id="saveImg" hidden>Save picture</button></div><div class="row">${Object.entries(links).map(([n,h])=>`<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join('')}</div><div class="row"><button id="back">Keep decorating</button></div>`;
+  $('back').onclick=()=>$('result').close();
+  const file=new File([blob],'my-christmas-tree.png',{type:'image/png'}),send=$('send'),keep=$('saveImg'),note=$('note');
+  const failed=()=>note.textContent='That did not work here. Press and hold (or right-click) the picture to save it.';
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    send.hidden=false;
+    send.onclick=()=>navigator.share({files:[file],text:text+' '+SITE}).catch(e=>{if(e.name!=='AbortError')failed()});
+  }
+  const d=await dl;
+  if(d){keep.hidden=false;keep.onclick=()=>d.save({filename:file.name,data:blob}).catch(e=>{if(e.code!=='declined')failed()})}
+  else if(!window.claude){keep.hidden=false;keep.onclick=()=>{const a=document.createElement('a');a.href=url;a.download=file.name;a.click()}}
+}
+let seed=7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let tree='<path d="M182 420H218L224 468H176Z" fill="#6b3f22"/><path d="M191 428v36M206 424v40" stroke="#452611" stroke-width="3"/>';
+[[220,438,156],[176,376,134],[132,312,112],[92,250,90],[56,188,66]].forEach(([a,b,w],i)=>{
+  const n=10-i,tips=[];
+  let d=`M200 ${a}Q${200+w*.3} ${a+(b-a)*.7} ${200+w} ${b}`;
+  for(let k=1;k<=n;k++){
+    const x=200+w-2*w*k/n,y=b+(k<n?Math.sin(Math.PI*k/n)*14:0);
+    d+=`Q${x+w/n} ${y-24} ${x} ${y}`;tips.push([x,y]);
+  }
+  tree+=`<path d="${d}Q${200-w*.3} ${a+(b-a)*.7} 200 ${a}Z" fill="${['#0f4a2d','#155c39','#1c7047','#248353','#2d9660'][i]}" stroke="#0b3a23" stroke-width="2"/>`;
+  let needles='';
+  for(let k=0;k<60-i*8;k++){
+    const t=.3+rnd()*.65,y=a+(b-a)*t,x=200+(rnd()*2-1)*w*t*.75;
+    needles+=`M${x-6} ${y+6}L${x} ${y}L${x+6} ${y+6}`;
+  }
+  tree+=`<path d="${needles}" fill="none" stroke="#7bd89a" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>`;
+  tips.forEach(([x,y],k)=>{if(k<n-1&&k%2===i%2)tree+=`<path d="M${x-10} ${y-3}q10-10 20 0q-10 5-20 0z" fill="#f6f3ea" opacity=".9"/>`});
+});
+$('tree').innerHTML=tree;
+$('flakes').innerHTML=Array.from({length:60},(_,i)=>`<circle cx="${i*97%390+5}" cy="${i*53%430+8}" r="${1+i%3*.6}" style="animation-duration:${3+i%4}s;animation-delay:-${i*7%50/10}s"/>`).join('');
+const COL=['#ff5a6e','#ffe066','#6fd3ff','#7dff8a','#ff9cf0'];
+let bulbs=0;
+$('lights').innerHTML=[[178,108,200,128,222,104],[160,146,200,172,242,142],[144,204,200,240,258,196],[132,248,200,290,268,242],[116,304,200,354,288,298],[102,348,200,400,300,342],[74,412,200,446,326,406]].map(([a,b,c,d,e,f])=>{
+  let h=`<path d="M${a} ${b}Q${c} ${d} ${e} ${f}" stroke="#062417" stroke-width="1.5"/>`;
+  const k=Math.round((e-a)/13);
+  for(let i=0;i<=k;i++){
+    const t=i/k,u=1-t,x=u*u*a+2*u*t*c+t*t*e,y=u*u*b+2*u*t*d+t*t*f+3,n=bulbs++,col=COL[n%5];
+    h+=`<g class="bulb" style="animation-duration:${.8+n%7*.25}s;animation-delay:-${n%11*.3}s"><circle cx="${x}" cy="${y}" r="9" fill="${col}" opacity=".3"/><circle cx="${x}" cy="${y}" r="3.6" fill="${col}"/></g>`;
+  }
+  return h;
+}).join('');
+pick('red');

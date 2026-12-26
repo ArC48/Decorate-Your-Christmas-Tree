@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trim the Tree</title>
+<meta name="description" content="A Christmas tree decorating game. Tap or drag ornaments, toppers and presents onto a tree, add lights and garland, then press Rate my tree for a score out of 10 with tips, then save or share a picture of the tree. A snowy night scene.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Trim the Tree</h1>
+<svg id="stage" viewBox="0 0 400 520" aria-label="Your Christmas tree">
+<rect width="400" height="520" rx="22" fill="#15213b"/>
+<g id="flakes" fill="#fff" opacity=".6"></g>
+<path d="M0 470Q100 445 200 462T400 458V498Q400 520 378 520H22Q0 520 0 498Z" fill="#f6f3ea"/>
+<g id="tree"></g>
+<g id="garland" display="none" fill="none" stroke="#f5bd2e" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 6"><path d="M148 176Q200 212 254 170M128 276Q200 322 276 270M92 384Q200 440 310 380"/></g>
+<g id="lights" display="none" fill="none" stroke-linecap="round"></g>
+<g id="items"></g>
+</svg>
+<section>
+<div id="tray"></div>
+<p>Tap a decoration, then tap the tree, or drag it on. Drag one off the picture to remove it.</p>
+<div class="row">
+<button id="lightsBtn" aria-pressed="false">Lights</button>
+<button id="garlandBtn" aria-pressed="false">Garland</button>
+<button id="undo">Undo</button>
+<button id="clear">Clear</button>
+<button id="rate">Rate my tree</button>
+</div>
+</section>
+</main>
+<dialog id="result"></dialog>
+<script src="script.js"></script>
+</body>
+</html>
