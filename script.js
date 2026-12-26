@@ -177,10 +177,10 @@ const tiers=[
 let branchNo=0;
 tiers.forEach((t,ti)=>{
  const {y,w,depth,count}=t;
- const row=[];
+ const layerLen=depth*.78;
  for(let side of [-1,1]){
    const asym=(rnd()-.5)*10;
-   const len=depth*(.68+rnd()*.24);
+   const len=layerLen*(.88+rnd()*.2);
    const tipX=200+side*(w+asym);
    const tipY=y+len*.72;
    const midX=200+side*len*.48;
@@ -209,7 +209,7 @@ tiers.forEach((t,ti)=>{
  // Dense inner needles create depth between the branch tiers.
  let inner='';
  for(let n=0;n<45;n++){
-   const x=200+(rnd()*2-1)*w*.62, yy=y+len*.2+rnd()*len*.38;
+   const x=200+(rnd()*2-1)*w*.62, yy=y+layerLen*.2+rnd()*layerLen*.38;
    inner+=`M${x} ${yy}l${(rnd()-.5)*7} ${-4-rnd()*7}m-1 3l${(rnd()-.5)*8} ${-5-rnd()*6}`;
  }
  tree+=`<path d="${inner}" fill="none" stroke="#8fb77a" stroke-width="1.1" opacity=".36" stroke-linecap="round"/>`;
