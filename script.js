@@ -156,6 +156,7 @@ function judgeTree(){
     ['Color harmony',colorHarmony,.08,'Use a smaller, more deliberate color palette.'],
     ['Variety',variety,.05,'Mix a few different ornament types without making the tree chaotic.'],
     ['Festive details',magic,.08,'Add '+missing.join(', ')+'.']];
+  if(n===0) rows.forEach(row=>row[1]=0);
   const score=n===0?0:clamp(rows.reduce((sum,r)=>sum+r[1]*r[2],0)-Math.min(1.8,floating*.35));
   const ratedScore=Number(score.toFixed(1));
   const isNewHighestScore=ratedScore>bestScore;
