@@ -154,69 +154,67 @@ async function shareTree(score,title){
   if(d){keep.hidden=false;keep.onclick=()=>d.save({filename:file.name,data:blob}).catch(e=>{if(e.code!=='declined')failed()})}
   else if(!window.claude){keep.hidden=false;keep.onclick=()=>{const a=document.createElement('a');a.href=url;a.download=file.name;a.click()}}
 }
-let seed=7;
-const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let seed=19;
+const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 let tree=`
 <defs>
- <linearGradient id="trunkWood" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9a6034"/><stop offset=".48" stop-color="#70401f"/><stop offset="1" stop-color="#422515"/></linearGradient>
- <linearGradient id="pineBase" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#2d9660"/><stop offset=".42" stop-color="#17613d"/><stop offset="1" stop-color="#07351f"/></linearGradient>
- <linearGradient id="pineLight" x1="0" x2="0.9" y1="0" y2="1"><stop stop-color="#59bd78"/><stop offset=".5" stop-color="#237b4b"/><stop offset="1" stop-color="#0b4329"/></linearGradient>
- <radialGradient id="pineGlow" cx=".35" cy=".2" r=".9"><stop stop-color="#a0e6a8" stop-opacity=".38"/><stop offset="1" stop-color="#a0e6a8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="trunkWood" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9b6841"/><stop offset=".4" stop-color="#57351f"/><stop offset="1" stop-color="#24190f"/></linearGradient>
+ <linearGradient id="pineBase" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#286d43"/><stop offset=".42" stop-color="#12452d"/><stop offset="1" stop-color="#052518"/></linearGradient>
+ <linearGradient id="pineLight" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#75a96a"/><stop offset=".45" stop-color="#316c42"/><stop offset="1" stop-color="#0a3521"/></linearGradient>
+ <linearGradient id="needleLight" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#a6c98b"/><stop offset="1" stop-color="#356a3e"/></linearGradient>
+ <radialGradient id="pineGlow" cx=".35" cy=".18" r=".85"><stop stop-color="#c0d89a" stop-opacity=".2"/><stop offset="1" stop-color="#a0e6a8" stop-opacity="0"/></radialGradient>
 </defs>
-<path d="M182 420H218L225 469Q200 478 175 469Z" fill="url(#trunkWood)"/>
-<path d="M190 427q-5 16-2 36M204 425q5 18 2 39M214 430l-4 31" fill="none" stroke="#c18a55" stroke-width="2" opacity=".5"/>
-<path d="M177 467q23-8 46 0" fill="none" stroke="#3b2117" stroke-width="3" opacity=".55"/>`;
+<path d="M184 421H216L224 474Q200 481 176 474Z" fill="url(#trunkWood)"/>
+<path d="M190 430q-7 17-4 38m18-39q5 18 2 39m8-32-5 31" fill="none" stroke="#c08b5b" stroke-width="2" opacity=".45"/>
+<path d="M180 470q20-7 40 0" fill="none" stroke="#21160f" stroke-width="3" opacity=".6"/>
+`;
 const tiers=[
- {top:190,bottom:440,width:154,shade:'#0b4228',light:'#2c8d55',seed:31},
- {top:151,bottom:376,width:137,shade:'#0b482c',light:'#2c965a',seed:27},
- {top:113,bottom:310,width:116,shade:'#0e5031',light:'#38a365',seed:23},
- {top:79,bottom:246,width:94,shade:'#115a37',light:'#43ae6b',seed:19},
- {top:53,bottom:187,width:70,shade:'#17633c',light:'#55bd78',seed:15}
+ {y:58,w:28,depth:100,count:7},{y:94,w:48,depth:132,count:8},
+ {y:137,w:72,depth:158,count:9},{y:185,w:99,depth:183,count:10},
+ {y:238,w:123,depth:197,count:11},{y:294,w:146,depth:202,count:12},
+ {y:350,w:169,depth:198,count:13},{y:405,w:188,depth:180,count:14}
 ];
-tiers.forEach((tier,index)=>{
- const {top,bottom,width:w,shade,light}=tier;
- const left=200-w,right=200+w;
- let silhouette=`M200 ${top} C${200-w*.12} ${top+22} ${200-w*.3} ${top+42} ${left+10} ${bottom-4}`;
- const branchCount=8+index;
- for(let j=0;j<branchCount;j++){
-   const t=(j+1)/(branchCount+1), y=top+18+(bottom-top-22)*t;
-   const half=w*(.14+.82*t);
-   const tipY=y+14+Math.sin(j*1.7)*5;
-   silhouette+=` Q${200-half*.62} ${y-8} ${200-half} ${tipY} Q${200-half*.55} ${tipY-3} 200 ${y+8}`;
- }
- silhouette+=` Q${200+w*.55} ${top+80} ${right-10} ${bottom-4} Q200 ${bottom+20} 200 ${top}Z`;
- tree+=`<path d="${silhouette}" fill="${shade}" stroke="#082f1e" stroke-width="2" stroke-linejoin="round"/>`;
- // Layered boughs create a sculpted, overlapping evergreen silhouette.
- for(let j=0;j<9+index;j++){
-   const t=(j+1)/(10+index), y=top+16+(bottom-top-30)*t;
-   const half=w*(.18+.78*t), drop=12+index*1.5;
-   tree+=`<path d="M200 ${y-13} Q${200-half*.42} ${y-5} ${200-half} ${y+drop} Q${200-half*.52} ${y+drop-5} 200 ${y+4} Q${200+half*.52} ${y+drop-5} ${200+half} ${y+drop} Q${200+half*.42} ${y-5} 200 ${y-13}Z" fill="${light}" opacity="${.54+j%3*.12}"/>`;
-   tree+=`<path d="M200 ${y-8} Q${200-half*.45} ${y+1} ${200-half*.88} ${y+drop-1} M200 ${y-8} Q${200+half*.45} ${y+1} ${200+half*.88} ${y+drop-1}" fill="none" stroke="#8bd69a" stroke-width="1.7" opacity=".5"/>`;
- }
- // Fine needles, clustered along the boughs, with darker inner foliage.
- let needles='',shadow='';
- for(let k=0;k<180-index*18;k++){
-   const t=.16+rnd()*.78, y=top+(bottom-top)*t;
-   const spread=w*(.12+.82*t), x=200+(rnd()*2-1)*spread;
-   const len=3+rnd()*7, lean=(rnd()-.5)*7;
-   needles+=`M${x} ${y}l${lean-2} ${-len*.55}m2 ${len*.55}l${lean+3} ${-len*.8}m-3 ${len*.8}l${lean+5} ${-len*.35}`;
-   if(k%3===0)shadow+=`M${x} ${y+2}l${lean+2} 5`;
- }
- tree+=`<path d="${shadow}" fill="none" stroke="#052b1b" stroke-width="2" opacity=".52"/><path d="${needles}" fill="none" stroke="#8bd69a" stroke-width="1.25" stroke-linecap="round" opacity=".58"/>`;
- // Small fresh tips and restrained snow caught on the outer branches.
- for(let j=0;j<13;j++){
-   const t=.2+rnd()*.72,y=top+(bottom-top)*t,side=rnd()<.5?-1:1;
-   const x=200+side*w*(.12+.8*t);
-   tree+=`<path d="M${x} ${y+3}q${-side*5} -8 ${-side*11} -8q${side*5} 8 ${side*11} 8Z" fill="#b0e8ad" opacity=".48"/>`;
- }
- if(index<3){
-   for(let j=0;j<5;j++){
-     const t=.3+j*.12,y=top+(bottom-top)*t,half=w*(.2+.75*t);
-     tree+=`<path d="M${200-half} ${y+11}q${half*.12} -5 ${half*.2} -1M${200+half} ${y+11}q${-half*.12} -5 ${-half*.2} -1" stroke="#f5f5e9" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>`;
+let branchNo=0;
+tiers.forEach((t,ti)=>{
+ const {y,w,depth,count}=t;
+ const row=[];
+ for(let side of [-1,1]){
+   const asym=(rnd()-.5)*10;
+   const len=depth*(.68+rnd()*.24);
+   const tipX=200+side*(w+asym);
+   const tipY=y+len*.72;
+   const midX=200+side*len*.48;
+   const midY=y+len*.34;
+   const lowX=200+side*len*.72;
+   const lowY=y+len*.58;
+   const shade=ti%2?'#17482e':'#1d5936';
+   tree+=`<path d="M200 ${y} Q${midX*.5+100} ${y+10} ${tipX} ${tipY} Q${lowX} ${lowY+12} 200 ${y+len*.48}Z" fill="${shade}" opacity=".96"/>`;
+   // Individual sweeping boughs fan outward from the trunk.
+   for(let j=0;j<count;j++){
+     const f=(j+1)/(count+1), bx=200+side*(w*f), by=y+len*(.12+f*.55);
+     const reach=(depth*.15)+(depth*.24*f), rise=8+rnd()*9, droop=10+rnd()*12;
+     const endX=bx+side*reach, endY=by+droop;
+     const mid=bx+side*reach*.52;
+     const g=(rnd()*.18)+.46;
+     tree+=`<path d="M${bx-side*7} ${by-8} Q${mid} ${by-rise} ${endX} ${endY} Q${mid} ${endY+8} ${bx-side*5} ${by+7}Z" fill="${rnd()>.5?'#2d7042':'#245d38'}" opacity="${g}"/>`;
+     // Fine needle strokes follow the branch direction, with alternating highlights and shadow.
+     for(let k=0;k<9;k++){
+       const q=k/9, nx=bx+side*reach*q, ny=by+droop*q;
+       const spread=3+q*9+rnd()*3, up=4+rnd()*6;
+       tree+=`<path d="M${nx} ${ny}l${side*(2+rnd()*3)} ${-up}m${-side*2} ${up*.45}l${side*(3+rnd()*4)} ${-up*.72}m${-side*3} ${up*.55}l${side*(3+rnd()*3)} ${-up*.2}" fill="none" stroke="${rnd()>.36?'url(#needleLight)':'#092f1e'}" stroke-width="${.8+rnd()*.9}" stroke-linecap="round" opacity="${.48+rnd()*.38}"/>`;
+     }
+     branchNo++;
    }
  }
+ // Dense inner needles create depth between the branch tiers.
+ let inner='';
+ for(let n=0;n<45;n++){
+   const x=200+(rnd()*2-1)*w*.62, yy=y+len*.2+rnd()*len*.38;
+   inner+=`M${x} ${yy}l${(rnd()-.5)*7} ${-4-rnd()*7}m-1 3l${(rnd()-.5)*8} ${-5-rnd()*6}`;
+ }
+ tree+=`<path d="${inner}" fill="none" stroke="#8fb77a" stroke-width="1.1" opacity=".36" stroke-linecap="round"/>`;
 });
-tree+=`<path d="M200 58Q164 185 80 414Q200 455 320 414Q236 185 200 58Z" fill="url(#pineGlow)" opacity=".7"/>`;
+tree+=`<path d="M200 48Q172 198 42 414Q200 466 358 414Q228 198 200 48Z" fill="url(#pineGlow)"/>`;
 $('tree').innerHTML=tree;
 $('flakes').innerHTML=Array.from({length:60},(_,i)=>`<circle cx="${i*97%390+5}" cy="${i*53%430+8}" r="${1+i%3*.6}" style="animation-duration:${3+i%4}s;animation-delay:-${i*7%50/10}s"/>`).join('');
 const COL=['#ff5a6e','#ffe066','#6fd3ff','#7dff8a','#ff9cf0'];
