@@ -32,3 +32,11 @@ dialog img{max-width:100%;max-height:46vh;border-radius:12px}
 .glow{animation:glow 1.4s ease-in-out infinite alternate}
 @keyframes glow{from{filter:drop-shadow(0 0 1px #ffe066)}to{filter:drop-shadow(0 0 10px #ffe066)}}
 @media(prefers-reduced-motion:reduce){.bulb,#flakes circle,.glow{animation:none}}
+
+.size-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.size-controls button{flex:1;min-width:110px}
+.size-controls button:disabled{opacity:.45;cursor:not-allowed}
+.size-controls label{font-weight:600}
+#lightSize{flex:1;min-width:100px;accent-color:#d0253c}
+#lightSizeValue{min-width:3.5em;text-align:right;font-variant-numeric:tabular-nums}
+#items .selected{filter:drop-shadow(0 0 5px #ffd45a) drop-shadow(0 0 2px #fff)}
