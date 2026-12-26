@@ -4,6 +4,11 @@ const emo={star:'⭐',angel:'👼',bow:'🎀',bell:'🔔',snowflake:'❄️',pre
 const toyLabels={star:'Star',angel:'Angel',bow:'Bow',bell:'Bell',snowflake:'Snowflake',present:'Gift box',heart:'Heart',snowman:'Snowman',santa:'Santa',drum:'Toy drum',train:'Toy train',teddy:'Teddy bear',nutcracker:'Nutcracker doll',rockingHorse:'Rocking horse',toyCar:'Toy car',airplane:'Toy airplane',robot:'Toy robot',dinosaur:'Toy dinosaur',elephant:'Toy elephant',rabbit:'Toy rabbit',doll:'Doll',rocket:'Toy rocket',sailboat:'Toy sailboat',trumpet:'Toy trumpet',spinningTop:'Spinning top',buildingBlocks:'Building blocks',snowGlobe:'Snow globe',toyHouse:'Toy house',mitten:'Christmas mitten',yoYo:'Yo-yo'};
 const art=t=>balls[t]?`<rect x="-4" y="-17" width="8" height="6" rx="1" fill="#e8d9a0"/><circle r="13" fill="${balls[t]}"/><circle cx="-4" cy="-5" r="3.5" fill="#fff" opacity=".65"/><path d="M-12 4Q0 10 12 4" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>`:`<text text-anchor="middle" dominant-baseline="central" font-size="27">${emo[t]}</text>`;
 let items=[],past=[],sel='red',drag=null,selectedItem=null;
+const BEST_SCORE_KEY='christmas-tree-highest-score';
+let bestScore=0;
+try{bestScore=Math.max(0,Math.min(10,Number(localStorage.getItem(BEST_SCORE_KEY))||0))}catch(e){}
+function renderBestScore(){const el=$('bestScore');if(el)el.textContent='Highest score: '+bestScore.toFixed(1)+' / 10'}
+renderBestScore();
 const save=()=>past.push(JSON.stringify(items));
 const at=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
 function draw(){
@@ -105,6 +110,8 @@ $('rate').onclick=()=>{
     ['Variety',variety,.15,'Use at least five kinds of decoration.'],
     ['Magic',magic,.25,'Add '+missing.join(', ')+'.']];
   const score=Math.max(0,rows.reduce((s,r)=>s+r[1]*r[2],0)-Math.min(2,floating*.3));
+  if(score>bestScore){bestScore=score;try{localStorage.setItem(BEST_SCORE_KEY,bestScore.toFixed(1))}catch(e){}}
+  renderBestScore();
   const title=score>=9?'Santa’s new favorite tree':score>=7.5?'A living room champion':score>=5.5?'Jolly, and getting there':score>=3?'The elves see potential':'A very bare tree';
   const stars=Math.round(score/2),worst=[...rows].sort((a,b)=>a[1]-b[1])[0];
   let tip=worst[1]>=9?'Nothing big to fix. Step back and admire it.':worst[3];
