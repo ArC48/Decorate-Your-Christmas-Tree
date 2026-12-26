@@ -154,25 +154,19 @@ async function shareTree(score,title){
   if(d){keep.hidden=false;keep.onclick=()=>d.save({filename:file.name,data:blob}).catch(e=>{if(e.code!=='declined')failed()})}
   else if(!window.claude){keep.hidden=false;keep.onclick=()=>{const a=document.createElement('a');a.href=url;a.download=file.name;a.click()}}
 }
-let seed=7;
-const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-let tree='<path d="M182 420H218L224 468H176Z" fill="#6b3f22"/><path d="M191 428v36M206 424v40" stroke="#452611" stroke-width="3"/>';
-[[220,438,156],[176,376,134],[132,312,112],[92,250,90],[56,188,66]].forEach(([a,b,w],i)=>{
-  const n=10-i,tips=[];
-  let d=`M200 ${a}Q${200+w*.3} ${a+(b-a)*.7} ${200+w} ${b}`;
-  for(let k=1;k<=n;k++){
-    const x=200+w-2*w*k/n,y=b+(k<n?Math.sin(Math.PI*k/n)*14:0);
-    d+=`Q${x+w/n} ${y-24} ${x} ${y}`;tips.push([x,y]);
-  }
-  tree+=`<path d="${d}Q${200-w*.3} ${a+(b-a)*.7} 200 ${a}Z" fill="${['#0f4a2d','#155c39','#1c7047','#248353','#2d9660'][i]}" stroke="#0b3a23" stroke-width="2"/>`;
-  let needles='';
-  for(let k=0;k<60-i*8;k++){
-    const t=.3+rnd()*.65,y=a+(b-a)*t,x=200+(rnd()*2-1)*w*t*.75;
-    needles+=`M${x-6} ${y+6}L${x} ${y}L${x+6} ${y+6}`;
-  }
-  tree+=`<path d="${needles}" fill="none" stroke="#7bd89a" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>`;
-  tips.forEach(([x,y],k)=>{if(k<n-1&&k%2===i%2)tree+=`<path d="M${x-10} ${y-3}q10-10 20 0q-10 5-20 0z" fill="#f6f3ea" opacity=".9"/>`});
-});
+let tree=`
+<defs>
+ <linearGradient id="classicPine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0b4a2b"/><stop offset=".48" stop-color="#197044"/><stop offset="1" stop-color="#083b25"/></linearGradient>
+ <linearGradient id="classicBranch" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b8750"/><stop offset="1" stop-color="#0b4a2d"/></linearGradient>
+ <linearGradient id="classicTrunk" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4c2b18"/><stop offset=".5" stop-color="#8a5730"/><stop offset="1" stop-color="#452716"/></linearGradient>
+</defs>
+<path d="M184 414H216L222 474H178Z" fill="url(#classicTrunk)"/>
+<path d="M200 420v48" stroke="#b27a49" stroke-width="2" opacity=".45"/>
+<path d="M200 38L164 112H181L135 190H157L105 275H132L70 375Q65 388 83 388H317Q335 388 330 375L268 275H295L243 190H265L219 112H236Z" fill="url(#classicPine)" stroke="#073820" stroke-width="3" stroke-linejoin="round"/>
+<path d="M200 52L174 112H190L148 190H169L119 275H145L87 368Q83 378 98 378H302Q317 378 313 368L255 275H281L231 190H252L210 112H226Z" fill="none" stroke="#48a765" stroke-width="2" opacity=".45"/>
+<path d="M164 112Q200 135 236 112M135 190Q200 219 265 190M105 275Q200 312 295 275M70 375Q200 421 330 375" fill="none" stroke="#063a23" stroke-width="5" opacity=".65"/>
+<path d="M200 62l-7 18h14zM200 132l-12 23h24zM200 218l-17 28h34zM200 307l-22 34h44z" fill="#54a969" opacity=".5"/>
+`;
 $('tree').innerHTML=tree;
 // Layered snowfall: tiny distant flakes, crisp mid-ground crystals and soft close flakes.
 let snowSeed=83;
