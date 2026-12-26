@@ -44,7 +44,7 @@ addEventListener('pointermove',e=>{
   }
 });
 function drop(e){
-  if(drag?.kind==='new'||drag?.kind==='existing'){
+  if(drag&&(drag.kind==='new'||drag.kind==='existing')){
     const r=svg.getBoundingClientRect(),d=drag.item;
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){items=items.filter(o=>o!==d);selectedItem=null;}
     else if(['star','angel','crown'].includes(d.t)&&Math.hypot(d.x-200,d.y-60)<45){
@@ -55,7 +55,7 @@ function drop(e){
   drag=null;
 }
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
-const shown=id=>$ (id).getAttribute('display')==='inline';
+const shown=id=>$(id).getAttribute('display')==='inline';
 function toggle(id,on){$(id).setAttribute('display',on?'inline':'none');$(id+'Btn').setAttribute('aria-pressed',on)}
 ['lights','garland'].forEach(id=>$(id+'Btn').onclick=()=>toggle(id,!shown(id)));
 function clearTree(){save();items=[];selectedItem=null;draw()}
