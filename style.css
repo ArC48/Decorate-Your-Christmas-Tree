@@ -91,6 +91,6 @@ dialog img{max-width:100%;max-height:46vh;border-radius:12px}
 #leaderboardList .rank-number{font-weight:600;text-align:center;color:#b78318}
 #leaderboardList .player-name{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #leaderboardList strong{text-align:right}
-#leaderboardList li.your-rank{border:2px solid #d0253c;background:#fff1bd;color:#442b00}
+#leaderboardList li.your-rank{border:2px solid #e6ad16;background:#fff0a8;color:#4b3500;box-shadow:0 0 0 2px #e6ad1633}
 #leaderboardBack{width:100%;background:#d0253c;color:white;border-color:#d0253c}
 body.leaderboard-open main>.topbar,body.leaderboard-open main>#stage,body.leaderboard-open main>section:not(#leaderboardPage){display:none}
