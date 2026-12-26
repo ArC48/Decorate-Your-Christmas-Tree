@@ -279,25 +279,11 @@ async function shareTree(score,title){
   if(!pic){$('result').querySelector('p').textContent=T('The picture could not be made. Take a screenshot instead.');return}
   const {blob,url}=pic;
   const message=lang==='ka'?`ჩემმა ნაძვის ხემ ${score}/10 ქულა მიიღო. შენ უკეთესს შეძლებ?`:`My Christmas tree scored ${score}/10. Can you beat it?`;
-  const site=encodeURIComponent(SITE),text=encodeURIComponent(message);
-  const icon={
-    facebook:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V13h2.8v8z"/></svg>',
-    messenger:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.2c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.2 1.9.4 2.9.4 5.6 0 10-4.1 10-9.2S17.6 2 12 2m1 12.4-2.6-2.8-5 2.8 5.5-5.9 2.7 2.8 4.9-2.8z"/></svg>',
-    instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.8" r="1.2" fill="currentColor"/></svg>',
-    whatsapp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.7 9.7 0 0 0-8.3 14.8L2.4 22l5.4-1.4A10 10 0 1 0 12 2m0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3.2.8.9-3.1-.2-.3A8 8 0 1 1 12 19.8m4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.1 7.1 0 0 1-1.3-1.6c-.1-.2 0-.3.1-.4l.4-.5.2-.4c.1-.1 0-.3 0-.4s-.5-1.3-.7-1.8-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3s-.8.8-.8 1.9.8 2.2.9 2.4a9.2 9.2 0 0 0 3.5 3.1c.5.2.9.4 1.2.5.5.2 1 .2 1.4.1.4-.1 1.4-.6 1.6-1.1s.2-1 .2-1.1-.2-.2-.4-.3"/></svg>',
-    other:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4m0 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4m0 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg>'
-  };
-  $('result').innerHTML=`<h2>${T('Share your tree')}</h2><img src="${url}" alt="${T('Your Christmas tree')}"><p id="note">${T('Choose an app below. Instagram and Messenger may require you to save the picture and attach it in the app.')}</p><div class="share-grid">
-    <a class="share-option facebook" aria-label="Facebook" title="Facebook" href="https://www.facebook.com/sharer/sharer.php?u=${site}" target="_blank" rel="noopener">${icon.facebook}</a>
-    <a class="share-option messenger" aria-label="Messenger" title="Messenger" href="https://www.messenger.com/" target="_blank" rel="noopener">${icon.messenger}</a>
-    <a class="share-option instagram" aria-label="Instagram" title="Instagram" href="https://www.instagram.com/" target="_blank" rel="noopener">${icon.instagram}</a>
-    <a class="share-option whatsapp" aria-label="WhatsApp" title="WhatsApp" href="https://wa.me/?text=${text}%20${site}" target="_blank" rel="noopener">${icon.whatsapp}</a>
-    <button class="share-option other" id="otherShare" type="button" aria-label="${T('Other sharing options')}" title="${T('Other')}">${icon.other}</button>
-  </div><div class="row"><button id="saveImg">${T('Save picture')}</button><button id="back">${T('Keep decorating')}</button></div>`;
+  $('result').innerHTML=`<h2>${T('Share your tree')}</h2><img src="${url}" alt="${T('Your Christmas tree')}"><p id="note">${T('Choose an app below. Instagram and Messenger may require you to save the picture and attach it in the app.')}</p><div class="row"><button id="nativeShare">${T('Other sharing options')}</button><button id="saveImg">${T('Save picture')}</button><button id="back">${T('Keep decorating')}</button></div>`;
   $('back').onclick=()=>$('result').close();
   const file=new File([blob],'my-christmas-tree.png',{type:'image/png'}),note=$('note');
   const failed=()=>note.textContent=T('Sharing is unavailable here. Save the picture and attach it in your chosen app.');
-  $('otherShare').onclick=async()=>{
+  $('nativeShare').onclick=async()=>{
     if(navigator.canShare&&navigator.canShare({files:[file]})){
       try{await navigator.share({files:[file],title:T('My Christmas tree'),text:message+' '+SITE})}catch(e){if(e.name!=='AbortError')failed()}
     }else if(navigator.share){
