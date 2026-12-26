@@ -209,11 +209,11 @@ async function shareTree(score,title){
     other:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4m0 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4m0 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg>'
   };
   $('result').innerHTML=`<h2>Share your tree</h2><img src="${url}" alt="Your decorated tree with its score"><p id="note">Choose an app below. Instagram and Messenger may require you to save the picture and attach it in the app.</p><div class="share-grid">
-    <a class="share-option facebook" href="https://www.facebook.com/sharer/sharer.php?u=${site}" target="_blank" rel="noopener">${icon.facebook}<span>Facebook</span></a>
-    <a class="share-option messenger" href="https://www.messenger.com/" target="_blank" rel="noopener">${icon.messenger}<span>Messenger</span></a>
-    <a class="share-option instagram" href="https://www.instagram.com/" target="_blank" rel="noopener">${icon.instagram}<span>Instagram</span></a>
-    <a class="share-option whatsapp" href="https://wa.me/?text=${text}%20${site}" target="_blank" rel="noopener">${icon.whatsapp}<span>WhatsApp</span></a>
-    <button class="share-option other" id="otherShare" type="button">${icon.other}<span>Other</span></button>
+    <a class="share-option facebook" aria-label="Facebook" title="Facebook" href="https://www.facebook.com/sharer/sharer.php?u=${site}" target="_blank" rel="noopener">${icon.facebook}</a>
+    <a class="share-option messenger" aria-label="Messenger" title="Messenger" href="https://www.messenger.com/" target="_blank" rel="noopener">${icon.messenger}</a>
+    <a class="share-option instagram" aria-label="Instagram" title="Instagram" href="https://www.instagram.com/" target="_blank" rel="noopener">${icon.instagram}</a>
+    <a class="share-option whatsapp" aria-label="WhatsApp" title="WhatsApp" href="https://wa.me/?text=${text}%20${site}" target="_blank" rel="noopener">${icon.whatsapp}</a>
+    <button class="share-option other" id="otherShare" type="button" aria-label="Other sharing options" title="Other">${icon.other}</button>
   </div><div class="row"><button id="saveImg">Save picture</button><button id="back">Keep decorating</button></div>`;
   $('back').onclick=()=>$('result').close();
   const file=new File([blob],'my-christmas-tree.png',{type:'image/png'}),note=$('note');
