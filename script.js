@@ -192,7 +192,7 @@ tiers.forEach((t,ti)=>{
    // Individual sweeping boughs fan outward from the trunk.
    for(let j=0;j<count;j++){
      const f=(j+1)/(count+1), bx=200+side*(w*f), by=y+len*(.12+f*.55);
-     const reach=(depth*.15)+(depth*.24*f), rise=8+rnd()*9, droop=10+rnd()*12;
+     const reach=(200-w*f)*.28, rise=8+rnd()*9, droop=10+rnd()*12;
      const endX=bx+side*reach, endY=by+droop;
      const mid=bx+side*reach*.52;
      const g=(rnd()*.18)+.46;
