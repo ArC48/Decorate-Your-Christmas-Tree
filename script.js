@@ -110,13 +110,15 @@ $('rate').onclick=()=>{
     ['Variety',variety,.15,'Use at least five kinds of decoration.'],
     ['Magic',magic,.25,'Add '+missing.join(', ')+'.']];
   const score=Math.max(0,rows.reduce((s,r)=>s+r[1]*r[2],0)-Math.min(2,floating*.3));
-  if(score>bestScore){bestScore=score;try{localStorage.setItem(BEST_SCORE_KEY,bestScore.toFixed(1))}catch(e){}}
+  const ratedScore=Number(score.toFixed(1));
+  const isNewHighestScore=ratedScore>bestScore;
+  if(isNewHighestScore){bestScore=ratedScore;try{localStorage.setItem(BEST_SCORE_KEY,bestScore.toFixed(1))}catch(e){}}
   renderBestScore();
   const title=score>=9?'Santa’s new favorite tree':score>=7.5?'A living room champion':score>=5.5?'Jolly, and getting there':score>=3?'The elves see potential':'A very bare tree';
   const stars=Math.round(score/2),worst=[...rows].sort((a,b)=>a[1]-b[1])[0];
   let tip=worst[1]>=9?'Nothing big to fix. Step back and admire it.':worst[3];
   if(floating)tip+=' Some decorations are floating in the sky, which costs points.';
-  $('result').innerHTML=`<h2>${title}</h2><div style="font-size:3rem">${score.toFixed(1)}<small style="font-size:1rem"> / 10</small></div><div style="color:#e5a50a;font-size:1.8rem">${'★'.repeat(stars)+'☆'.repeat(5-stars)}</div>${rows.map(r=>`<div class="bar"><span>${r[0]}</span><span><i style="width:${r[1]*10}%"></i></span><span>${Math.round(r[1])}</span></div>`).join('')}<p>${tip}</p><div class="row"><button id="keep">Keep decorating</button><button id="again">New tree</button><button id="share">Share my tree</button></div>`;
+  $('result').innerHTML=`${isNewHighestScore?'<div class="new-record">🏆 New highest score!</div>':''}<h2>${title}</h2><div style="font-size:3rem">${ratedScore.toFixed(1)}<small style="font-size:1rem"> / 10</small></div><div style="color:#e5a50a;font-size:1.8rem">${'★'.repeat(stars)+'☆'.repeat(5-stars)}</div>${rows.map(r=>`<div class="bar"><span>${r[0]}</span><span><i style="width:${r[1]*10}%"></i></span><span>${Math.round(r[1])}</span></div>`).join('')}<p>${tip}</p><div class="row"><button id="keep">Keep decorating</button><button id="again">New tree</button><button id="share">Share my tree</button></div>`;
   $('share').onclick=()=>shareTree(score.toFixed(1),title);
   $('keep').onclick=()=>$('result').close();
   $('again').onclick=()=>{clearTree();toggle('lights',false);toggle('garland',false);$('result').close()};
