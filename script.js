@@ -46,7 +46,8 @@ try{bestScore=Math.max(0,Math.min(10,Number(localStorage.getItem(BEST_SCORE_KEY)
 function renderBestScore(){const el=$('bestScore');if(el)el.textContent=T('Highest score: ')+bestScore.toFixed(1)+' / 10'}
 renderBestScore();
 const save=()=>past.push(JSON.stringify(items));
-const at=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+const touchLift=e=>e.pointerType==='touch'?52:0;
+const at=(e,lift=0)=>new DOMPoint(e.clientX,e.clientY-lift).matrixTransform(svg.getScreenCTM().inverse());
 function draw(){
   $('items').innerHTML=items.map((d,i)=>{const base=d.top?1.8:d.t==='present'?1.7:1;return `<g data-i="${i}" class="${d.top?'glow ':''}${d===selectedItem?'selected':''}" transform="translate(${d.x} ${d.y}) scale(${base*(d.s||1)})">${art(d.t)}</g>`}).join('');
   $('sizeDown').disabled=!selectedItem;$('sizeUp').disabled=!selectedItem;
@@ -61,7 +62,7 @@ Object.keys({...balls,...emo}).forEach(t=>{
   b.onclick=()=>pick(t);$('tray').append(b);
 });
 svg.addEventListener('pointerdown',e=>{
-  const g=e.target.closest('[data-i]'),p=at(e);
+  const g=e.target.closest('[data-i]'),p=at(e,touchLift(e));
   if(g){
     selectedItem=items[Number(g.dataset.i)];
     drag={kind:'existing',item:selectedItem,startX:e.clientX,startY:e.clientY,startPos:{x:selectedItem.x,y:selectedItem.y},moved:false};
@@ -75,20 +76,20 @@ addEventListener('pointermove',e=>{
   if(!drag)return;
   if(drag.kind==='tray'){
     if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
-    const p=at(e);save();selectedItem={t:drag.t,x:p.x,y:p.y};items.push(selectedItem);drag={kind:'new',item:selectedItem,moved:true};draw();return;
+    const p=at(e,touchLift(e));save();selectedItem={t:drag.t,x:p.x,y:p.y};items.push(selectedItem);drag={kind:'new',item:selectedItem,moved:true};draw();return;
   }
   if(drag.kind==='existing'){
     if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<7)return;
     if(!drag.moved){save();drag.moved=true;}
   }
   if(drag.kind==='new'||drag.kind==='existing'){
-    const p=at(e);drag.item.x=p.x;drag.item.y=p.y;drag.item.top=false;draw();
+    const p=at(e,touchLift(e));drag.item.x=p.x;drag.item.y=p.y;drag.item.top=false;draw();
   }
 });
 function drop(e){
   if(drag&&(drag.kind==='new'||drag.kind==='existing')){
     const r=svg.getBoundingClientRect(),d=drag.item;
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){items=items.filter(o=>o!==d);selectedItem=null;}
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY-touchLift(e)<r.top||e.clientY-touchLift(e)>r.bottom){items=items.filter(o=>o!==d);selectedItem=null;}
     else if(['star','dove','crown'].includes(d.t)&&Math.hypot(d.x-200,d.y-60)<45){
       items=items.filter(o=>o===d||!o.top);d.x=200;d.y=56;d.top=true;
     }
