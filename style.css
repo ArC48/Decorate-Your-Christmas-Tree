@@ -77,3 +77,20 @@ dialog img{max-width:100%;max-height:46vh;border-radius:12px}
 .language-switch button{min-width:44px;min-height:36px;padding:5px 9px;border:1px solid transparent;border-radius:8px;background:transparent;font-size:.9rem}
 .language-switch button[aria-pressed=true]{background:#d0253c;border-color:#d0253c;color:#fff;box-shadow:none}
 @media(min-width:640px){.topbar{grid-column:1;grid-row:1}#stage{grid-column:1;grid-row:2}}
+
+/* Leaderboard page */
+.leaderboard-entry{margin-top:2px}
+.leaderboard-entry button{width:100%;background:#183653;color:#fff;border-color:#183653}
+#leaderboardPage{grid-column:1/-1;width:min(100%,560px);justify-self:center;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+#leaderboardPage[hidden]{display:none}
+.leaderboard-heading{text-align:center;margin-bottom:16px}
+.leaderboard-heading h2{font-size:1.45rem}
+.leaderboard-heading p{margin:5px 0;color:var(--fg);opacity:.75}
+#leaderboardList{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px;counter-reset:rank}
+#leaderboardList li{display:grid;grid-template-columns:36px minmax(0,1fr) 48px;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-variant-numeric:tabular-nums}
+#leaderboardList .rank-number{font-weight:600;text-align:center;color:#b78318}
+#leaderboardList .player-name{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#leaderboardList strong{text-align:right}
+#leaderboardList li.your-rank{border:2px solid #d0253c;background:#fff1bd;color:#442b00}
+#leaderboardBack{width:100%;background:#d0253c;color:white;border-color:#d0253c}
+body.leaderboard-open main>.topbar,body.leaderboard-open main>#stage,body.leaderboard-open main>section:not(#leaderboardPage){display:none}
