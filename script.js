@@ -46,7 +46,7 @@ try{bestScore=Math.max(0,Math.min(10,Number(localStorage.getItem(BEST_SCORE_KEY)
 function renderBestScore(){const el=$('bestScore');if(el)el.textContent=T('Highest score: ')+bestScore.toFixed(1)+' / 10'}
 renderBestScore();
 const save=()=>past.push(JSON.stringify(items));
-const touchLift=e=>e.pointerType==='touch'?52:0;
+const touchLift=e=>e.pointerType==='touch'?76:0;
 const at=(e,lift=0)=>new DOMPoint(e.clientX,e.clientY-lift).matrixTransform(svg.getScreenCTM().inverse());
 function draw(){
   $('items').innerHTML=items.map((d,i)=>{const base=d.top?1.8:d.t==='present'?1.7:1;return `<g data-i="${i}" class="${d.top?'glow ':''}${d===selectedItem?'selected':''}" transform="translate(${d.x} ${d.y}) scale(${base*(d.s||1)})">${art(d.t)}</g>`}).join('');
