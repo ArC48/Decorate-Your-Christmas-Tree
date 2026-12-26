@@ -22,8 +22,8 @@
 </svg>
 <section>
 <div id="tray"></div>
-<div class="size-controls" aria-label="Decoration size controls"><div class="size-row"><button id="sizeDown" type="button" aria-label="Make selected decoration smaller" disabled>− Smaller</button><button id="sizeUp" type="button" aria-label="Make selected decoration larger" disabled>＋ Larger</button></div><label for="decorationSize">Selected decoration size</label><input id="decorationSize" type="range" min="40" max="250" value="100" step="5" disabled><output id="decorationSizeValue">100%</output><label for="lightSize">Light bulb size</label><input id="lightSize" type="range" min="40" max="250" value="100" step="5"><output id="lightSizeValue">100%</output></div>
-<p>Tap a decoration, then tap the tree, or drag it on. Drag one off the picture to remove it.</p>
+<div class="size-controls" aria-label="Decoration size controls"><div class="size-row"><button id="sizeDown" type="button" aria-label="Make selected decoration smaller" disabled>− Smaller</button><button id="sizeUp" type="button" aria-label="Make selected decoration larger" disabled>＋ Larger</button></div><label id="decorationSizeLabel" for="decorationSize">Selected decoration size</label><input id="decorationSize" type="range" min="40" max="250" value="100" step="5" disabled><output id="decorationSizeValue">100%</output><label id="lightSizeLabel" for="lightSize">Light bulb size</label><input id="lightSize" type="range" min="40" max="250" value="100" step="5"><output id="lightSizeValue">100%</output></div>
+<p id="instructions">Tap a decoration, then tap the tree, or drag it on. Drag one off the picture to remove it.</p>
 <div class="row">
 <button id="lightsBtn" aria-pressed="false">Lights</button>
 <button id="garlandBtn" aria-pressed="false">Garland</button>
