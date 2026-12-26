@@ -1,6 +1,7 @@
 const $=id=>document.getElementById(id),svg=$('stage');
 const balls={red:'#e0273f',gold:'#f5bd2e',blue:'#2f7be0',purple:'#9a52d6',silver:'#cfd8e3',green:'#2fae5a',pink:'#ff6fb5',orange:'#ff8c2e',teal:'#18b8b0',white:'#f4f7fb'};
-const emo={star:'⭐',angel:'👼',bow:'🎀',bell:'🔔',snowflake:'❄️',present:'🎁',heart:'❤️',snowman:'⛄',santa:'🎅',drum:'🥁',train:'🚂',teddy:'🧸'};
+const emo={star:'⭐',angel:'👼',bow:'🎀',bell:'🔔',snowflake:'❄️',present:'🎁',heart:'❤️',snowman:'⛄',santa:'🎅',drum:'🥁',train:'🚂',teddy:'🧸',nutcracker:'🪆',rockingHorse:'🐴',toyCar:'🚗',airplane:'✈️',robot:'🤖',dinosaur:'🦖',elephant:'🐘',rabbit:'🐰',doll:'🎎',clown:'🤡',rocket:'🚀',sailboat:'⛵',trumpet:'🎺',spinningTop:'🌀',buildingBlocks:'🧱',snowGlobe:'🔮',toyHouse:'🏠',mitten:'🧤',yoYo:'🪀',toySoldier:'🪖'};
+const toyLabels={star:'Star',angel:'Angel',bow:'Bow',bell:'Bell',snowflake:'Snowflake',present:'Gift box',heart:'Heart',snowman:'Snowman',santa:'Santa',drum:'Toy drum',train:'Toy train',teddy:'Teddy bear',nutcracker:'Nutcracker doll',rockingHorse:'Rocking horse',toyCar:'Toy car',airplane:'Toy airplane',robot:'Toy robot',dinosaur:'Toy dinosaur',elephant:'Toy elephant',rabbit:'Toy rabbit',doll:'Doll',clown:'Toy clown',rocket:'Toy rocket',sailboat:'Toy sailboat',trumpet:'Toy trumpet',spinningTop:'Spinning top',buildingBlocks:'Building blocks',snowGlobe:'Snow globe',toyHouse:'Toy house',mitten:'Christmas mitten',yoYo:'Yo-yo',toySoldier:'Toy soldier'};
 const art=t=>balls[t]?`<rect x="-4" y="-17" width="8" height="6" rx="1" fill="#e8d9a0"/><circle r="13" fill="${balls[t]}"/><circle cx="-4" cy="-5" r="3.5" fill="#fff" opacity=".65"/><path d="M-12 4Q0 10 12 4" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>`:`<text text-anchor="middle" dominant-baseline="central" font-size="27">${emo[t]}</text>`;
 let items=[],past=[],sel='red',drag=null,selectedItem=null;
 const save=()=>past.push(JSON.stringify(items));
@@ -13,7 +14,7 @@ function draw(){
 }
 function pick(t){sel=t;document.querySelectorAll('#tray button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
 Object.keys({...balls,...emo}).forEach(t=>{
-  const b=document.createElement('button');b.dataset.t=t;b.title=balls[t]?t+' ball':t;b.setAttribute('aria-label',b.title);
+  const b=document.createElement('button');b.dataset.t=t;b.title=balls[t]?t+' ball':toyLabels[t]||t;b.setAttribute('aria-label',b.title);
   b.innerHTML=`<svg viewBox="-18 -19 36 36">${art(t)}</svg>`;
   b.onpointerdown=e=>{pick(t);drag={kind:'tray',t,x:e.clientX,y:e.clientY};};
   b.onclick=()=>pick(t);$('tray').append(b);
