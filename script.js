@@ -224,15 +224,15 @@ function judgeTree(){
 }
 
 const leaderboardPlayers=[
- {name:'Mia Winter',score:9.9},{name:'Oliver Frost',score:9.7},
- {name:'Sofia Snow',score:9.5},{name:'Leo Evergreen',score:9.2},
- {name:'Amelia Star',score:8.9},{name:'Noah Bell',score:8.6},
- {name:'Lily North',score:8.2},{name:'Ethan Pine',score:7.8},
- {name:'Chloe Spark',score:7.1},{name:'Jack Holly',score:6.0}
+ {name:'santiko',score:9.9},{name:'111111',score:9.7},
+ {name:'xX_treeLord_Xx',score:9.5},{name:'გიოოო',score:9.2},
+ {name:'snowman_404',score:8.9},{name:'ლოლიკო',score:8.6},
+ {name:'tree_boi',score:8.2},{name:'123456789',score:7.8},
+ {name:'ნაძვისფანი',score:7.1},{name:'xxSanta69xx',score:6.0}
 ];
 function renderLeaderboard(){
  const entries=leaderboardPlayers.map(p=>({...p}));
- if(bestScore>=6)entries.push({name:T('You'),score:bestScore,isUser:true});
+ if(bestScore>=6)entries.push({name:T('My score'),score:bestScore,isUser:true});
  entries.sort((a,b)=>b.score-a.score||Number(!!b.isUser)-Number(!!a.isUser));
  $('leaderboardList').innerHTML=entries.slice(0,10).map((p,i)=>
   `<li class="${p.isUser?'your-rank':''}"><span class="rank-number">${i+1}</span><span class="player-name">${p.name}</span><strong>${p.score.toFixed(1)}</strong></li>`
