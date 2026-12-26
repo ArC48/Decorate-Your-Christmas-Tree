@@ -1,4 +1,37 @@
 const $=id=>document.getElementById(id),svg=$('stage');
+const translations={
+'Highest score: ':'საუკეთესო შედეგი: ',
+'Star':'ვარსკვლავი','Dove':'მტრედი','Bow':'ბაფთა','Bell':'ზარი','Snowflake':'ფიფქი','Gift box':'საჩუქრის ყუთი','Heart':'გული','Snowman':'თოვლის კაცი','Santa':'სანტა','Toy drum':'სათამაშო დოლი','Toy train':'სათამაშო მატარებელი','Teddy bear':'დათუნია','Nutcracker doll':'მაკნატუნა','Rocking horse':'საქანელა ცხენი','Toy car':'სათამაშო მანქანა','Toy airplane':'სათამაშო თვითმფრინავი','Toy robot':'სათამაშო რობოტი','Toy dinosaur':'სათამაშო დინოზავრი','Toy elephant':'სათამაშო სპილო','Toy rabbit':'სათამაშო კურდღელი','Doll':'თოჯინა','Toy rocket':'სათამაშო რაკეტა','Toy sailboat':'სათამაშო იალქნიანი ნავი','Toy trumpet':'სათამაშო საყვირი','Spinning top':'ბზრიალა','Candy':'კანფეტი','Snow globe':'თოვლის ბურთი','Toy house':'სათამაშო სახლი','Christmas mitten':'საშობაო ხელთათმანი','Yo-yo':'იო-იო',
+'Selected decoration size':'მონიშნული სათამაშოს ზომა','Light bulb size':'ნათურის ზომა',
+'Tap a decoration, then tap the tree, or drag it on. Drag one off the picture to remove it.':'აირჩიე სათამაშო და დააჭირე ნაძვის ხეს, ან გადაათრიე ხეზე. მოსაშორებლად გადაათრიე სურათის გარეთ.',
+'− Smaller':'− დაპატარავება','＋ Larger':'＋ გადიდება','Lights':'ნათურები','Garland':'გირლიანდა','Undo':'გაუქმება','Clear':'გასუფთავება','Rate my tree':'შეაფასე ჩემი ნაძვის ხე',
+'Fullness':'სისავსე','Symmetry':'სიმეტრია','Visual balance':'ვიზუალური ბალანსი','Coverage':'განაწილება','Spacing':'დაშორება','Color harmony':'ფერების ჰარმონია','Variety':'მრავალფეროვნება','Festive details':'საშობაო დეტალები',
+'Add more ornaments, but avoid crowding.':'დაამატე სათამაშოები, მაგრამ ნუ გადაავსებ ტოტებს.','The tree has a good amount of decoration.':'ნაძვის ხეს სათამაშოების კარგი რაოდენობა აქვს.','Pair ornaments across the center line and keep them at similar heights.':'სათამაშოები ცენტრის ორივე მხარეს სიმეტრიულად განათავსე და სიმაღლეც შეუხამე.','Move visual weight toward the center and balance the left and right sides.':'სათამაშოები ცენტრთან უფრო დაბალანსებულად გადაანაწილე.','Spread decorations across the upper, middle and lower branches.':'სათამაშოები ზედა, შუა და ქვედა ტოტებზე გადაანაწილე.','Avoid overlaps and leave consistent space between ornaments.':'სათამაშოები ერთმანეთს არ გადააფარო და მათ შორის თანაბარი დაშორება დატოვე.','Use a smaller, more deliberate color palette.':'ფერები უფრო გააზრებულად შეარჩიე და ნაკლები ფერი გამოიყენე.','Mix a few different ornament types without making the tree chaotic.':'სხვადასხვა სათამაშო შეუხამე, ოღონდ ნაძვის ხე არ გადატვირთო.','Beautifully done. Only tiny refinements remain.':'შესანიშნავია! მხოლოდ მცირე დეტალების დახვეწაღა დარჩა.',
+'Decorations outside the tree cost points.':'ნაძვის ხის გარეთ მოთავსებული სათამაშოები ქულას გაკლებს.',
+'a centered topper':'ცენტრში მოთავსებული წვერის დეკორაცია','lights':'ნათურები','garland':'გირლიანდა','two presents under the tree':'ორი საჩუქარი ნაძვის ხის ქვეშ','more ornaments on the branches':'მეტი სათამაშო ტოტებზე',
+'Add ':'დაამატე ',
+'A masterpiece worthy of the North Pole':'ჩრდილოეთ პოლუსის ღირსი შედევრი','An exceptional Christmas tree':'გამორჩეულად ლამაზი ნაძვის ხე','A beautifully decorated tree':'შესანიშნავად მორთული ნაძვის ხე','A festive work in progress':'საშობაო სილამაზე ჯერ კიდევ იქმნება','The elves have some notes':'ელფებს რამდენიმე შენიშვნა აქვთ','A tree waiting for its magic':'ნაძვის ხე თავის ჯადოსნობას ელოდება',
+'🏆 New highest score!':'🏆 ახალი რეკორდი!','Keep decorating':'გააგრძელე მორთვა','New tree':'ახალი ნაძვის ხე','Share my tree':'გააზიარე ჩემი ნაძვის ხე',
+'Share your tree':'გააზიარე შენი ნაძვის ხე','Choose an app below. Instagram and Messenger may require you to save the picture and attach it in the app.':'აირჩიე სასურველი აპლიკაცია. Instagram-სა და Messenger-ში შესაძლოა სურათის შენახვა და ხელით მიმაგრება დაგჭირდეს.','Save picture':'სურათის შენახვა','Sharing is unavailable here. Save the picture and attach it in your chosen app.':'გაზიარება მიუწვდომელია. შეინახე სურათი და სასურველ აპლიკაციაში თავად დაამატე.','Your tree link was copied. Save the picture and share it in any app.':'ნაძვის ხის ბმული დაკოპირდა. შეინახე სურათი და გააზიარე სასურველ აპლიკაციაში.','The picture could not be made. Take a screenshot instead.':'სურათის შექმნა ვერ მოხერხდა. ამის ნაცვლად გადაიღე ეკრანის სურათი.',
+'Facebook':'Facebook','Messenger':'Messenger','Instagram':'Instagram','WhatsApp':'WhatsApp','Other sharing options':'გაზიარების სხვა ვარიანტები','Other':'სხვა',
+'Your Christmas tree':'შენი საშობაო ნაძვის ხე','My Christmas tree':'ჩემი საშობაო ნაძვის ხე'
+};
+let lang='en';
+try{lang=localStorage.getItem('christmas-tree-language')==='ka'?'ka':'en'}catch(e){}
+const T=value=>lang==='ka'?(translations[value]||value):value;
+function applyLanguage(){
+ document.documentElement.lang=lang;
+ $('bestScore').textContent=T('Highest score: ')+bestScore.toFixed(1)+' / 10';
+ $('instructions').textContent=T('Tap a decoration, then tap the tree, or drag it on. Drag one off the picture to remove it.');
+ $('decorationSizeLabel').textContent=T('Selected decoration size');
+ $('lightSizeLabel').textContent=T('Light bulb size');
+ $('sizeDown').textContent=T('− Smaller');$('sizeUp').textContent=T('＋ Larger');
+ $('lightsBtn').textContent=T('Lights');$('garlandBtn').textContent=T('Garland');$('undo').textContent=T('Undo');$('clear').textContent=T('Clear');$('rate').textContent=T('Rate my tree');
+ $('stage').setAttribute('aria-label',T('Your Christmas tree'));
+ document.querySelectorAll('#tray button').forEach(b=>{const name=balls[b.dataset.t]?b.dataset.t+' ball':toyLabels[b.dataset.t]||b.dataset.t;const label=balls[b.dataset.t]?(lang==='ka'?'ბურთი':'ball'):T(name);b.title=label;b.setAttribute('aria-label',label)});
+ document.querySelectorAll('.language-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+}
+
 const balls={red:'#e0273f',gold:'#f5bd2e',blue:'#2f7be0',purple:'#9a52d6',silver:'#cfd8e3',green:'#2fae5a',pink:'#ff6fb5',orange:'#ff8c2e',teal:'#18b8b0',white:'#f4f7fb'};
 const emo={star:'⭐',dove:'🕊️',bow:'🎀',bell:'🔔',snowflake:'❄️',present:'🎁',heart:'❤️',snowman:'⛄',santa:'🎅',drum:'🥁',train:'🚂',teddy:'🧸',nutcracker:'🪆',rockingHorse:'🐴',toyCar:'🚗',airplane:'✈️',robot:'🤖',dinosaur:'🦖',elephant:'🐘',rabbit:'🐰',doll:'🎎',rocket:'🚀',sailboat:'⛵',trumpet:'🎺',spinningTop:'🌀',candy:'🍬',snowGlobe:'🔮',toyHouse:'🏠',mitten:'🧤',yoYo:'🪀'};
 const toyLabels={star:'Star',dove:'Dove',bow:'Bow',bell:'Bell',snowflake:'Snowflake',present:'Gift box',heart:'Heart',snowman:'Snowman',santa:'Santa',drum:'Toy drum',train:'Toy train',teddy:'Teddy bear',nutcracker:'Nutcracker doll',rockingHorse:'Rocking horse',toyCar:'Toy car',airplane:'Toy airplane',robot:'Toy robot',dinosaur:'Toy dinosaur',elephant:'Toy elephant',rabbit:'Toy rabbit',doll:'Doll',rocket:'Toy rocket',sailboat:'Toy sailboat',trumpet:'Toy trumpet',spinningTop:'Spinning top',candy:'Candy',snowGlobe:'Snow globe',toyHouse:'Toy house',mitten:'Christmas mitten',yoYo:'Yo-yo'};
@@ -7,7 +40,7 @@ let items=[],past=[],sel='red',drag=null,selectedItem=null;
 const BEST_SCORE_KEY='christmas-tree-highest-score';
 let bestScore=0;
 try{bestScore=Math.max(0,Math.min(10,Number(localStorage.getItem(BEST_SCORE_KEY))||0))}catch(e){}
-function renderBestScore(){const el=$('bestScore');if(el)el.textContent='Highest score: '+bestScore.toFixed(1)+' / 10'}
+function renderBestScore(){const el=$('bestScore');if(el)el.textContent=T('Highest score: ')+bestScore.toFixed(1)+' / 10'}
 renderBestScore();
 const save=()=>past.push(JSON.stringify(items));
 const at=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
@@ -19,7 +52,7 @@ function draw(){
 }
 function pick(t){sel=t;document.querySelectorAll('#tray button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
 Object.keys({...balls,...emo}).forEach(t=>{
-  const b=document.createElement('button');b.dataset.t=t;b.title=balls[t]?t+' ball':toyLabels[t]||t;b.setAttribute('aria-label',b.title);
+  const b=document.createElement('button');b.dataset.t=t;b.title=balls[t]?(t+' ball'):toyLabels[t]||t;b.setAttribute('aria-label',b.title);
   b.innerHTML=`<svg viewBox="-18 -19 36 36">${art(t)}</svg>`;
   b.onpointerdown=e=>{pick(t);drag={kind:'tray',t,x:e.clientX,y:e.clientY};};
   b.onclick=()=>pick(t);$('tray').append(b);
@@ -155,7 +188,7 @@ function judgeTree(){
     ['Spacing',spacing,.12,'Avoid overlaps and leave consistent space between ornaments.'],
     ['Color harmony',colorHarmony,.08,'Use a smaller, more deliberate color palette.'],
     ['Variety',variety,.05,'Mix a few different ornament types without making the tree chaotic.'],
-    ['Festive details',magic,.08,'Add '+missing.join(', ')+'.']];
+    ['Festive details',magic,.08,lang==='ka'?'დაამატე '+missing.map(T).join(', ')+'.':'Add '+missing.join(', ')+'.']];
   if(n===0) rows.forEach(row=>row[1]=0);
   const score=n===0?0:clamp(rows.reduce((sum,r)=>sum+r[1]*r[2],0)-Math.min(1.8,floating*.35));
   const ratedScore=Number(score.toFixed(1));
@@ -164,13 +197,21 @@ function judgeTree(){
   renderBestScore();
   const title=score>=9?'A masterpiece worthy of the North Pole':score>=8?'An exceptional Christmas tree':score>=7?'A beautifully decorated tree':score>=5?'A festive work in progress':score>=3?'The elves have some notes':'A tree waiting for its magic';
   const phrasePools=[["Every beautiful tree begins with a single little spark.","The branches are quiet for now, but their story is only beginning.","Even the smallest start can become something wonderful.","Your tree is waiting for a little love and a little wonder.","No magic yet — but there is plenty of room for it to grow.","The North Pole has an empty place on its decorating list, and it has your name on it.","A bare tree is not a failure. It is a fresh beginning.","One ornament at a time. You have got this.","The lights are not shining yet, but they will.","Every masterpiece starts with a blank canvas."],["The elves are a little worried — but they believe in you.","A few lonely branches are calling for some Christmas cheer.","It is looking a little blue under those branches. Let us bring back the sparkle.","The magic is hiding. Keep decorating and coax it out.","Not every first attempt is magical. The next one can be.","A little more color, a little more care, and this tree can bloom.","The snow is falling, the bells are waiting — your tree can still shine.","Do not give up on this little tree. It has potential.","The ornaments have not found their rhythm yet. Try again, little by little.","Even the elves need a second attempt sometimes."],["There is a spark here. Give it a reason to shine brighter.","A promising start — the best decorations are still to come.","The tree is waking up. Keep that Christmas spirit going.","A little more balance could turn this into something lovely.","You have planted the seeds of a festive masterpiece.","The magic is beginning to peek through the branches.","Keep going. This tree is closer than you think.","The elves see potential — and they are a tough crowd.","A good beginning deserves a beautiful finish.","Add a little harmony and let the Christmas spirit take over."],["Now that is starting to feel like Christmas.","The tree has found its festive heartbeat.","The elves are smiling — and they are hard to impress.","A lovely effort with plenty of personality.","The branches are brighter, and the magic is getting stronger.","You are turning simple decorations into something special.","A cheerful tree with a little more magic still to discover.","The North Pole is taking notice. Keep polishing those details.","Your Christmas spirit is showing in every branch.","A few thoughtful touches could make this one unforgettable."],["Beautifully done — this tree has real Christmas charm.","The ornaments are dancing together in perfect holiday spirit.","You have given these branches a wonderful glow.","The elves approve. And they do not hand out praise lightly.","A balanced, joyful tree that feels like home at Christmas.","This is the kind of tree that makes winter feel warmer.","You are not just decorating a tree; you are making a little Christmas magic.","Every detail feels more intentional. Lovely work.","The North Pole would proudly put this one on display.","A gorgeous effort. The magic is unmistakable."],["A stunning tree — the elves are taking notes.","This is pure Christmas magic, branch by beautiful branch.","You have an eye for festive beauty. What a lovely tree.","The North Pole called. They want their decorating champion back.","So much harmony, so much heart — absolutely beautiful.","This tree could make even the grumpiest Grinch smile.","A true holiday showstopper. You should be proud.","The lights, the balance, the sparkle — you nailed it.","A masterpiece with warmth in every ornament.","You have made something genuinely magical."],["A perfect little wonderland. The elves are speechless.","This tree belongs in the grand hall at the North Pole.","Flawless festive harmony. Santa himself would be impressed.","You did not decorate a tree — you created a Christmas masterpiece.","The magic is overflowing. What an extraordinary tree.","A triumph of balance, beauty, and Christmas spirit.","The elves have officially run out of suggestions. Just applause.","This is the tree people gather around and remember.","Absolutely spectacular. You made the season shine.","A ten out of ten Christmas wonder. Pure magic."]];
+  const phrasePoolsKa=[
+["ყველა ლამაზი ნაძვის ხე ერთი პატარა ნაპერწკლიდან იწყება.","ტოტები ჯერ ჩუმადაა, მაგრამ მათი ამბავი ახლა იწყება.","ყველაზე პატარა დასაწყისიც შეიძლება საოცრებად იქცეს.","შენს ნაძვის ხეს ცოტაოდენი სიყვარული და ჯადოსნობა ელოდება.","ჯადოსნობა ჯერ არ გამოჩენილა — მაგრამ მისთვის უამრავი ადგილია.","ჩრდილოეთ პოლუსზე შენს ნაძვის ხეს უკვე ელოდებიან.","შიშველი ნაძვის ხე მარცხი არ არის — ეს ახალი დასაწყისია.","თითო სათამაშო თითო ნაბიჯია. შენ ამას შეძლებ.","ნათურები ჯერ არ ანათებს, მაგრამ აუცილებლად აინთება.","ყველა შედევრი ცარიელი ტილოთი იწყება."],
+["ელფები ცოტათი ღელავენ, თუმცა შენი სჯერათ.","რამდენიმე მარტოხელა ტოტი საშობაო სიხარულს ითხოვს.","ამ ტოტებთან ცოტა სევდიანი ზამთარია — დავაბრუნოთ ბრწყინვალება.","ჯადოსნობა იმალება. გააგრძელე მორთვა და გამოიხმე.","პირველი ცდა ყოველთვის ჯადოსნური არ არის. შემდეგი შეიძლება იყოს.","ცოტა მეტი ფერი და ყურადღება — და ეს ნაძვის ხე აყვავდება.","თოვლი მოდის, ზარები გელოდება — შენს ნაძვის ხეს ჯერ კიდევ შეუძლია გაბრწყინება.","ამ პატარა ნაძვის ხეზე ხელი არ ჩაიქნიო. მას დიდი პოტენციალი აქვს.","სათამაშოებს ჯერ თავიანთი ადგილი ვერ უპოვიათ. ნელ-ნელა სცადე.","ელფებსაც სჭირდებათ ხანდახან მეორე ცდა."],
+["აქ უკვე ნაპერწკალი ჩანს. მიეცი მიზეზი, რომ უფრო მეტად გაბრწყინდეს.","იმედისმომცემი დასაწყისია — საუკეთესო სათამაშოები ჯერ წინ არის.","ნაძვის ხე იღვიძებს. შეინარჩუნე საშობაო განწყობა.","ცოტა მეტი ბალანსი ამ ნაძვის ხეს ნამდვილ სილამაზედ აქცევს.","შენ უკვე თესავ საშობაო შედევრის მარცვლებს.","ჯადოსნობა ტოტებს შორის ნელ-ნელა იპარება.","არ გაჩერდე — სასურველ შედეგთან უფრო ახლოს ხარ, ვიდრე გგონია.","ელფები პოტენციალს ხედავენ — და ისინი იოლად არავის აქებენ.","კარგ დასაწყისს ლამაზი დასასრული ეკუთვნის.","ცოტა მეტი ჰარმონია და შობა ნამდვილ ჯადოსნობად იქცევა."],
+["აი, უკვე შობა იგრძნობა!","ნაძვის ხემ თავისი სადღესასწაულო რიტმი იპოვა.","ელფები იღიმიან — მათი გაოცება კი ადვილი არ არის.","ლამაზი ნამუშევარია, თავისი განსაკუთრებული ხასიათით.","ტოტები უფრო ნათელია და ჯადოსნობა ძლიერდება.","უბრალო სათამაშოებს რაღაც განსაკუთრებულად აქცევ.","მხიარული ნაძვის ხეა, რომელსაც კიდევ ცოტა ჯადოსნობა აკლია.","ჩრდილოეთ პოლუსმაც შეგამჩნია. დეტალები დახვეწე.","შენი საშობაო განწყობა ყველა ტოტზე იგრძნობა.","რამდენიმე გააზრებული შტრიხი ამ ნაძვის ხეს დაუვიწყარს გახდის."],
+["შესანიშნავია — ამ ნაძვის ხეს ნამდვილი საშობაო ხიბლი აქვს.","სათამაშოები სადღესასწაულო ჰარმონიაში ცეკვავენ.","ამ ტოტებს საოცარი ნათება აჩუქე.","ელფები მოწონებით თავს აქნევენ — ქებას იოლად არ იმეტებენ.","დაბალანსებული და მხიარული ნაძვის ხეა, რომელიც სახლს მოგაგონებს.","ასეთი ნაძვის ხე ზამთარს უფრო თბილს ხდის.","შენ უბრალოდ ნაძვის ხე კი არ მორთე — პატარა საშობაო ჯადოსნობა შექმენი.","ყველა დეტალი გააზრებულად გამოიყურება. ყოჩაღ!","ჩრდილოეთ პოლუსზე ამ ნაძვის ხეს სიამაყით გამოფენდნენ.","ულამაზესი ნამუშევარია. ჯადოსნობა აშკარაა."],
+["თვალწარმტაცი ნაძვის ხეა — ელფები ჩანაწერებს აკეთებენ.","ეს ნამდვილი საშობაო ჯადოსნობაა, ტოტიდან ტოტამდე.","სადღესასწაულო სილამაზის შესანიშნავი შეგრძნება გაქვს!","ჩრდილოეთ პოლუსიდან დარეკეს — თავიანთი საუკეთესო მრთველი უკან უნდათ.","რამდენი ჰარმონია და სითბოა — უბრალოდ საოცარია.","ამ ნაძვის ხეს ყველაზე ჯუჯღუნა გრინჩის გაღიმებაც შეუძლია.","ნამდვილი სადღესასწაულო სანახაობაა. იამაყე საკუთარი ნამუშევრით.","ნათება, ბალანსი და ბრწყინვალება — ყველაფერი იდეალურად გამოგივიდა.","შედევრი, სადაც თითოეულ სათამაშოში სითბო იგრძნობა.","შენ მართლაც ჯადოსნური რამ შექმენი."],
+["იდეალური პატარა ზღაპარია. ელფებს სიტყვები არ ჰყოფნით.","ეს ნაძვის ხე ჩრდილოეთ პოლუსის დიდ დარბაზს ეკუთვნის.","სადღესასწაულო ჰარმონია უნაკლოა. თვით სანტაც აღფრთოვანებული დარჩებოდა.","შენ ნაძვის ხე კი არ მორთე — საშობაო შედევრი შექმენი.","ჯადოსნობა ირგვლივ იღვრება. რა საოცარი ნაძვის ხეა!","ბალანსის, სილამაზისა და საშობაო სულის ნამდვილი ზეიმია.","ელფებს რჩევები ამოეწურათ. მხოლოდ ტაში დარჩა.","ეს ის ნაძვის ხეა, რომლის გარშემოც ადამიანები იკრიბებიან და მოგონებებს ქმნიან.","უბრალოდ დიდებულია. შენ ეს სეზონი გააბრწყინე.","ათი ქულიდან ათი — ნამდვილი საშობაო საოცრება!"]];
   const phraseTier=n===0?0:score<3?1:score<5?2:score<7?3:score<8?4:score<9?5:6;
   const phrases=phrasePools[phraseTier];
-  const phrase=phrases[Math.floor(Math.random()*phrases.length)];
+  const phraseIndex=Math.floor(Math.random()*phrases.length);\n  const phrase=lang==='ka'?phrasePoolsKa[phraseTier][phraseIndex]:phrases[phraseIndex];
   const stars=Math.round(score/2),worst=[...rows].sort((a,b)=>a[1]-b[1])[0];
   let tip=worst[1]>=9?'Beautifully done. Only tiny refinements remain.':worst[3];
   if(floating)tip+=' Decorations outside the tree cost points.';
-  $('result').innerHTML=`${isNewHighestScore?'<div class="new-record">🏆 New highest score!</div>':''}<h2>${title}</h2><p class="score-phrase">${phrase}</p><div style="font-size:3rem">${ratedScore.toFixed(1)}<small style="font-size:1rem"> / 10</small></div><div style="color:#e5a50a;font-size:1.8rem">${'★'.repeat(stars)+'☆'.repeat(5-stars)}</div>${rows.map(r=>`<div class="bar"><span>${r[0]}</span><span><i style="width:${r[1]*10}%"></i></span><span>${Math.round(r[1])}</span></div>`).join('')}<p>${tip}</p><div class="row"><button id="keep">Keep decorating</button><button id="again">New tree</button><button id="share">Share my tree</button></div>`;
+  $('result').innerHTML=`${isNewHighestScore?'<div class="new-record">'+T('🏆 New highest score!')+'</div>':''}<h2>${T(title)}</h2><p class="score-phrase">${phrase}</p><div style="font-size:3rem">${ratedScore.toFixed(1)}<small style="font-size:1rem"> / 10</small></div><div style="color:#e5a50a;font-size:1.8rem">${'★'.repeat(stars)+'☆'.repeat(5-stars)}</div>${rows.map(r=>`<div class="bar"><span>${T(r[0])}</span><span><i style="width:${r[1]*10}%"></i></span><span>${Math.round(r[1])}</span></div>`).join('')}<p>${tip}</p><div class="row"><button id="keep">${T('Keep decorating')}</button><button id="again">${T('New tree')}</button><button id="share">${T('Share my tree')}</button></div>`;
   $('share').onclick=()=>shareTree(ratedScore.toFixed(1),title);
   $('keep').onclick=()=>$('result').close();
   $('again').onclick=()=>{clearTree();toggle('lights',false);toggle('garland',false);$('result').close()};
@@ -190,9 +231,9 @@ function picture(score,title){
       x.fillStyle='#0b1224';x.fillRect(0,0,1080,1350);
       x.drawImage(img,86,16,908,1180);
       x.textAlign='center';x.fillStyle='#fff';x.font='600 60px Fredoka,system-ui,sans-serif';
-      x.fillText(`My tree scored ${score} out of 10`,540,1262);
+      x.fillText(lang==='ka'?`ჩემმა ნაძვის ხემ ${score}/10 ქულა მიიღო`:`My tree scored ${score} out of 10`,540,1262);
       x.fillStyle='#f5bd2e';x.font='42px Fredoka,system-ui,sans-serif';
-      x.fillText(title,540,1322);
+      x.fillText(T(title),540,1322);
       c.toBlob(blob=>blob?res({blob,url:c.toDataURL('image/png')}):rej(),'image/png');
     };
     img.onerror=rej;
@@ -203,7 +244,7 @@ async function shareTree(score,title){
   const pic=await picture(score,title).catch(()=>null);
   if(!pic){$('result').querySelector('p').textContent='The picture could not be made. Take a screenshot instead.';return}
   const {blob,url}=pic;
-  const message=`My Christmas tree scored ${score}/10. Can you beat it?`;
+  const message=lang==='ka'?`ჩემმა ნაძვის ხემ ${score}/10 ქულა მიიღო. შენ უკეთესს შეძლებ?`:`My Christmas tree scored ${score}/10. Can you beat it?`;
   const site=encodeURIComponent(SITE),text=encodeURIComponent(message);
   const icon={
     facebook:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V13h2.8v8z"/></svg>',
@@ -212,23 +253,23 @@ async function shareTree(score,title){
     whatsapp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.7 9.7 0 0 0-8.3 14.8L2.4 22l5.4-1.4A10 10 0 1 0 12 2m0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3.2.8.9-3.1-.2-.3A8 8 0 1 1 12 19.8m4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.1 7.1 0 0 1-1.3-1.6c-.1-.2 0-.3.1-.4l.4-.5.2-.4c.1-.1 0-.3 0-.4s-.5-1.3-.7-1.8-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3s-.8.8-.8 1.9.8 2.2.9 2.4a9.2 9.2 0 0 0 3.5 3.1c.5.2.9.4 1.2.5.5.2 1 .2 1.4.1.4-.1 1.4-.6 1.6-1.1s.2-1 .2-1.1-.2-.2-.4-.3"/></svg>',
     other:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4m0 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4m0 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg>'
   };
-  $('result').innerHTML=`<h2>Share your tree</h2><img src="${url}" alt="Your decorated tree with its score"><p id="note">Choose an app below. Instagram and Messenger may require you to save the picture and attach it in the app.</p><div class="share-grid">
+  $('result').innerHTML=`<h2>${T('Share your tree')}</h2><img src="${url}" alt="${T('Your Christmas tree')}"><p id="note">${T('Choose an app below. Instagram and Messenger may require you to save the picture and attach it in the app.')}</p><div class="share-grid">
     <a class="share-option facebook" aria-label="Facebook" title="Facebook" href="https://www.facebook.com/sharer/sharer.php?u=${site}" target="_blank" rel="noopener">${icon.facebook}</a>
     <a class="share-option messenger" aria-label="Messenger" title="Messenger" href="https://www.messenger.com/" target="_blank" rel="noopener">${icon.messenger}</a>
     <a class="share-option instagram" aria-label="Instagram" title="Instagram" href="https://www.instagram.com/" target="_blank" rel="noopener">${icon.instagram}</a>
     <a class="share-option whatsapp" aria-label="WhatsApp" title="WhatsApp" href="https://wa.me/?text=${text}%20${site}" target="_blank" rel="noopener">${icon.whatsapp}</a>
-    <button class="share-option other" id="otherShare" type="button" aria-label="Other sharing options" title="Other">${icon.other}</button>
-  </div><div class="row"><button id="saveImg">Save picture</button><button id="back">Keep decorating</button></div>`;
+    <button class="share-option other" id="otherShare" type="button" aria-label="${T('Other sharing options')}" title="${T('Other')}">${icon.other}</button>
+  </div><div class="row"><button id="saveImg">${T('Save picture')}</button><button id="back">${T('Keep decorating')}</button></div>`;
   $('back').onclick=()=>$('result').close();
   const file=new File([blob],'my-christmas-tree.png',{type:'image/png'}),note=$('note');
-  const failed=()=>note.textContent='Sharing is unavailable here. Save the picture and attach it in your chosen app.';
+  const failed=()=>note.textContent=T('Sharing is unavailable here. Save the picture and attach it in your chosen app.');
   $('otherShare').onclick=async()=>{
     if(navigator.canShare&&navigator.canShare({files:[file]})){
       try{await navigator.share({files:[file],title:'My Christmas tree',text:message+' '+SITE})}catch(e){if(e.name!=='AbortError')failed()}
     }else if(navigator.share){
       try{await navigator.share({title:'My Christmas tree',text:message,url:SITE})}catch(e){if(e.name!=='AbortError')failed()}
     }else{
-      try{await navigator.clipboard.writeText(SITE);note.textContent='Your tree link was copied. Save the picture and share it in any app.'}catch(e){failed()}
+      try{await navigator.clipboard.writeText(SITE);note.textContent=T('Your tree link was copied. Save the picture and share it in any app.')}catch(e){failed()}
     }
   };
   const d=await dl;
@@ -280,3 +321,4 @@ $('lights').innerHTML=[[178,108,200,128,222,104],[160,146,200,172,242,142],[144,
   return h;
 }).join('');
 pick('red');
+\n\ndocument.querySelectorAll('.language-switch button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('christmas-tree-language',lang)}catch(e){}applyLanguage()}));\napplyLanguage();\n
