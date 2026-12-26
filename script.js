@@ -53,9 +53,9 @@ addEventListener('pointercancel',drop);
 const shown=id=>$(id).getAttribute('display')==='inline';
 function toggle(id,on){$(id).setAttribute('display',on?'inline':'none');$(id+'Btn').setAttribute('aria-pressed',on)}
 ['lights','garland'].forEach(id=>$(id+'Btn').onclick=()=>toggle(id,!shown(id)));
-function clearTree(){save();items=[];draw()}
+function clearTree(){save();items=[];selectedItem=null;draw()}
 $('clear').onclick=clearTree;
-$('undo').onclick=()=>{if(past.length){items=JSON.parse(past.pop());draw()}};
+$('undo').onclick=()=>{if(past.length){items=JSON.parse(past.pop());selectedItem=null;draw()}};
 function resizeSelected(delta){if(!selectedItem||!items.includes(selectedItem))return;save();selectedItem.s=Math.max(.45,Math.min(2.5,(selectedItem.s||1)+delta));draw()}
 $('sizeDown').onclick=()=>resizeSelected(-.15);
 $('sizeUp').onclick=()=>resizeSelected(.15);
