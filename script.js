@@ -216,7 +216,17 @@ tiers.forEach((t,ti)=>{
 });
 tree+=`<path d="M200 48Q172 198 42 414Q200 466 358 414Q228 198 200 48Z" fill="url(#pineGlow)"/>`;
 $('tree').innerHTML=tree;
-$('flakes').innerHTML=Array.from({length:60},(_,i)=>`<circle cx="${i*97%390+5}" cy="${i*53%430+8}" r="${1+i%3*.6}" style="animation-duration:${3+i%4}s;animation-delay:-${i*7%50/10}s"/>`).join('');
+// Layered snowfall: tiny distant flakes, crisp mid-ground crystals and soft close flakes.
+let snowSeed=83;
+const snowRand=()=>{snowSeed=(snowSeed*16807)%2147483647;return snowSeed/2147483647};
+$('flakes').innerHTML=Array.from({length:115},(_,i)=>{
+ const x=Math.round(snowRand()*400),y=Math.round(snowRand()*540),depth=snowRand();
+ const r=depth>.78?2.1+snowRand()*1.8:.55+depth*1.7,drift=Math.round((snowRand()-.5)*70);
+ const duration=(depth>.78?5:8)+snowRand()*9,delay=-(snowRand()*duration),opacity=.22+depth*.68;
+ const crystal=depth>.72&&i%3===0;
+ const shape=crystal?`<path d="M${-r*2} 0H${r*2}M0 ${-r*2}V${r*2}M${-r*1.4} ${-r*1.4}L${r*1.4} ${r*1.4}M${-r*1.4} ${r*1.4}L${r*1.4} ${-r*1.4}" stroke="#fff" stroke-width=".75" stroke-linecap="round"/><circle r=".8" fill="#fff"/>`:`<circle r="${r}" fill="#fff"/>`;
+ return `<g class="snowflake ${depth>.78?'near':'far'}" transform="translate(${x} ${y})" style="--drift:${drift}px;--duration:${duration}s;--delay:${delay}s;--snow-opacity:${opacity}">${shape}</g>`;
+}).join('')+Array.from({length:13},()=>{const x=12+snowRand()*376,y=30+snowRand()*440,r=5+snowRand()*10;return `<circle class="snow-bokeh" cx="${x}" cy="${y}" r="${r}" style="--duration:${9+snowRand()*9}s;--delay:-${snowRand()*12}s"/>`}).join('');
 const COL=['#ff5a6e','#ffe066','#6fd3ff','#7dff8a','#ff9cf0'];
 let bulbs=0;
 $('lights').innerHTML=[[178,108,200,128,222,104],[160,146,200,172,242,142],[144,204,200,240,258,196],[132,248,200,290,268,242],[116,304,200,354,288,298],[102,348,200,400,300,342],[74,412,200,446,326,406]].map(([a,b,c,d,e,f])=>{
