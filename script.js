@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id),svg=$('stage');
 const translations={
-'Highest score: ':'საუკეთესო შედეგი: ','Choose language':'აირჩიე ენა','Decoration size controls':'სათამაშოს ზომის მართვა','Make selected decoration smaller':'მონიშნული სათამაშოს დაპატარავება','Make selected decoration larger':'მონიშნული სათამაშოს გადიდება',
+'Highest score: ':'საუკეთესო შედეგი: ','Leaderboard':'რეიტინგი','🏆 Christmas leaderboard':'🏆 საშობაო რეიტინგი','Top 10 tree decorators':'ნაძვის ხის საუკეთესო 10 მრთველი','← Back':'← უკან','You':'შენ','Choose language':'აირჩიე ენა','Decoration size controls':'სათამაშოს ზომის მართვა','Make selected decoration smaller':'მონიშნული სათამაშოს დაპატარავება','Make selected decoration larger':'მონიშნული სათამაშოს გადიდება',
 'Star':'ვარსკვლავი','Dove':'მტრედი','Bow':'ბაფთა','Bell':'ზარი','Snowflake':'ფიფქი','Gift box':'საჩუქრის ყუთი','Heart':'გული','Snowman':'თოვლის კაცი','Santa':'სანტა','Toy drum':'სათამაშო დოლი','Toy train':'სათამაშო მატარებელი','Teddy bear':'დათუნია','Nutcracker doll':'მაკნატუნა','Rocking horse':'საქანელა ცხენი','Toy car':'სათამაშო მანქანა','Toy airplane':'სათამაშო თვითმფრინავი','Toy robot':'სათამაშო რობოტი','Toy dinosaur':'სათამაშო დინოზავრი','Toy elephant':'სათამაშო სპილო','Toy rabbit':'სათამაშო კურდღელი','Doll':'თოჯინა','Toy rocket':'სათამაშო რაკეტა','Toy sailboat':'სათამაშო იალქნიანი ნავი','Toy trumpet':'სათამაშო საყვირი','Spinning top':'ბზრიალა','Candy':'კანფეტი','Snow globe':'თოვლის ბურთი','Toy house':'სათამაშო სახლი','Christmas mitten':'საშობაო ხელთათმანი','Yo-yo':'იო-იო',
 'Selected decoration size':'მონიშნული სათამაშოს ზომა','Light bulb size':'ნათურის ზომა',
 'Tap a decoration, then tap the tree, or drag it on. Drag one off the picture to remove it.':'აირჩიე სათამაშო და დააჭირე ნაძვის ხეს, ან გადაათრიე ხეზე. მოსაშორებლად გადაათრიე სურათის გარეთ.',
@@ -26,7 +26,7 @@ function applyLanguage(){
  $('decorationSizeLabel').textContent=T('Selected decoration size');
  $('lightSizeLabel').textContent=T('Light bulb size');
  $('sizeDown').textContent=T('− Smaller');$('sizeUp').textContent=T('＋ Larger');
- $('lightsBtn').textContent=T('Lights');$('garlandBtn').textContent=T('Garland');$('undo').textContent=T('Undo');$('clear').textContent=T('Clear');$('rate').textContent=T('Rate my tree');
+ $('lightsBtn').textContent=T('Lights');$('garlandBtn').textContent=T('Garland');$('undo').textContent=T('Undo');$('clear').textContent=T('Clear');$('rate').textContent=T('Rate my tree');$('leaderboardBtn').textContent=T('Leaderboard');$('leaderboardTitle').textContent=T('🏆 Christmas leaderboard');$('leaderboardSubtitle').textContent=T('Top 10 tree decorators');$('leaderboardBack').textContent=T('← Back');
  $('stage').setAttribute('aria-label',T('Your Christmas tree'));
  document.querySelector('.language-switch').setAttribute('aria-label',T('Choose language'));
  document.querySelector('.size-controls').setAttribute('aria-label',T('Decoration size controls'));
@@ -221,6 +221,35 @@ function judgeTree(){
   $('again').onclick=()=>{clearTree();toggle('lights',false);toggle('garland',false);$('result').close()};
   $('result').showModal();
 }
+
+const leaderboardPlayers=[
+ {name:'Mia Winter',score:9.9},{name:'Oliver Frost',score:9.7},
+ {name:'Sofia Snow',score:9.5},{name:'Leo Evergreen',score:9.2},
+ {name:'Amelia Star',score:8.9},{name:'Noah Bell',score:8.6},
+ {name:'Lily North',score:8.2},{name:'Ethan Pine',score:7.8},
+ {name:'Chloe Spark',score:7.1},{name:'Jack Holly',score:6.0}
+];
+function renderLeaderboard(){
+ const entries=leaderboardPlayers.map(p=>({...p}));
+ if(bestScore>=6)entries.push({name:T('You'),score:bestScore,isUser:true});
+ entries.sort((a,b)=>b.score-a.score);
+ $('leaderboardList').innerHTML=entries.slice(0,10).map((p,i)=>
+  `<li class="${p.isUser?'your-rank':''}"><span class="rank-number">${i+1}</span><span class="player-name">${p.name}</span><strong>${p.score.toFixed(1)}</strong></li>`
+ ).join('');
+}
+function openLeaderboard(){
+ renderLeaderboard();
+ document.body.classList.add('leaderboard-open');
+ $('leaderboardPage').hidden=false;
+ $('leaderboardBtn').blur();
+}
+function closeLeaderboard(){
+ document.body.classList.remove('leaderboard-open');
+ $('leaderboardPage').hidden=true;
+}
+$('leaderboardBtn').onclick=openLeaderboard;
+$('leaderboardBack').onclick=closeLeaderboard;
+
 $('rate').onclick=judgeTree;
 const dl=window.claude?claude.use('downloads'):Promise.resolve(null);
 const SITE=window.claude?'https://claude.ai/artifact/NVemXjf5PRc8ptnTjCX6BW':location.href.split('#')[0];
