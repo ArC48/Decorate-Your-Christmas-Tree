@@ -50,3 +50,5 @@ dialog img{max-width:100%;max-height:46vh;border-radius:12px}
 #tree{animation:pineGlow 4.5s ease-in-out infinite alternate;transform-origin:200px 470px}
 @keyframes pineGlow{from{filter:brightness(.97)}to{filter:brightness(1.06)}}
 @media(prefers-reduced-motion:reduce){#tree{animation:none}}
+
+#bestScore{text-align:center;font-weight:600;padding:7px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-variant-numeric:tabular-nums}
