@@ -209,8 +209,8 @@ function judgeTree(){
   const phrases=phrasePools[phraseTier];
   const phraseIndex=Math.floor(Math.random()*phrases.length);\n  const phrase=lang==='ka'?phrasePoolsKa[phraseTier][phraseIndex]:phrases[phraseIndex];
   const stars=Math.round(score/2),worst=[...rows].sort((a,b)=>a[1]-b[1])[0];
-  let tip=worst[1]>=9?'Beautifully done. Only tiny refinements remain.':worst[3];
-  if(floating)tip+=' Decorations outside the tree cost points.';
+  let tip=worst[1]>=9?T('Beautifully done. Only tiny refinements remain.'):T(worst[3]);
+  if(floating)tip+=' '+T('Decorations outside the tree cost points.');
   $('result').innerHTML=`${isNewHighestScore?'<div class="new-record">'+T('🏆 New highest score!')+'</div>':''}<h2>${T(title)}</h2><p class="score-phrase">${phrase}</p><div style="font-size:3rem">${ratedScore.toFixed(1)}<small style="font-size:1rem"> / 10</small></div><div style="color:#e5a50a;font-size:1.8rem">${'★'.repeat(stars)+'☆'.repeat(5-stars)}</div>${rows.map(r=>`<div class="bar"><span>${T(r[0])}</span><span><i style="width:${r[1]*10}%"></i></span><span>${Math.round(r[1])}</span></div>`).join('')}<p>${tip}</p><div class="row"><button id="keep">${T('Keep decorating')}</button><button id="again">${T('New tree')}</button><button id="share">${T('Share my tree')}</button></div>`;
   $('share').onclick=()=>shareTree(ratedScore.toFixed(1),title);
   $('keep').onclick=()=>$('result').close();
@@ -242,7 +242,7 @@ function picture(score,title){
 }
 async function shareTree(score,title){
   const pic=await picture(score,title).catch(()=>null);
-  if(!pic){$('result').querySelector('p').textContent='The picture could not be made. Take a screenshot instead.';return}
+  if(!pic){$('result').querySelector('p').textContent=T('The picture could not be made. Take a screenshot instead.');return}
   const {blob,url}=pic;
   const message=lang==='ka'?`ჩემმა ნაძვის ხემ ${score}/10 ქულა მიიღო. შენ უკეთესს შეძლებ?`:`My Christmas tree scored ${score}/10. Can you beat it?`;
   const site=encodeURIComponent(SITE),text=encodeURIComponent(message);
@@ -265,9 +265,9 @@ async function shareTree(score,title){
   const failed=()=>note.textContent=T('Sharing is unavailable here. Save the picture and attach it in your chosen app.');
   $('otherShare').onclick=async()=>{
     if(navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:'My Christmas tree',text:message+' '+SITE})}catch(e){if(e.name!=='AbortError')failed()}
+      try{await navigator.share({files:[file],title:T('My Christmas tree'),text:message+' '+SITE})}catch(e){if(e.name!=='AbortError')failed()}
     }else if(navigator.share){
-      try{await navigator.share({title:'My Christmas tree',text:message,url:SITE})}catch(e){if(e.name!=='AbortError')failed()}
+      try{await navigator.share({title:T('My Christmas tree'),text:message,url:SITE})}catch(e){if(e.name!=='AbortError')failed()}
     }else{
       try{await navigator.clipboard.writeText(SITE);note.textContent=T('Your tree link was copied. Save the picture and share it in any app.')}catch(e){failed()}
     }
