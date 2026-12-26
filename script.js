@@ -224,9 +224,9 @@ function judgeTree(){
 }
 
 const leaderboardPlayers=[
- {name:'santiko',score:9.9},{name:'111111',score:9.7},
- {name:'xX_treeLord_Xx',score:9.5},{name:'გიოოო',score:9.2},
- {name:'snowman_404',score:8.9},{name:'ლოლიკო',score:8.6},
+ {name:'santiko',score:9.5},{name:'111111',score:9.3},
+ {name:'xX_treeLord_Xx',score:9.1},{name:'გიოოო',score:8.9},
+ {name:'snowman_404',score:8.7},{name:'ლოლიკო',score:8.5},
  {name:'tree_boi',score:8.2},{name:'123456789',score:7.8},
  {name:'ნაძვისფანი',score:7.1},{name:'xxSanta69xx',score:6.0}
 ];
