@@ -17,6 +17,7 @@ button[aria-pressed=true]{border-color:#d0253c;box-shadow:0 0 0 2px #d0253c}
 .row button{flex:1}
 #rate,#share{flex:1 0 100%;background:#d0253c;border-color:#d0253c;color:#fff;font-size:1.25rem}
 p{margin:8px 0;text-align:center}
+.score-phrase{margin:5px 0 12px;color:#c18a22;font-size:1rem;font-weight:600;line-height:1.35}
 dialog{background:var(--card);color:var(--fg);border:3px solid #f5bd2e;border-radius:22px;width:min(92vw,360px);text-align:center}
 dialog::backdrop{background:#0008}
 .bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;text-align:left;min-height:20px;font-size:.9rem;font-variant-numeric:tabular-nums}.bar>span:first-child{white-space:nowrap}.bar>span:last-child{text-align:right;justify-self:end;min-width:2.5em}.bar>span:nth-child(2){min-width:0}
