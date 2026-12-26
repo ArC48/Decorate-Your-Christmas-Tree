@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id),svg=$('stage');
 const translations={
-'Highest score: ':'საუკეთესო შედეგი: ',
+'Highest score: ':'საუკეთესო შედეგი: ','Choose language':'აირჩიე ენა','Decoration size controls':'სათამაშოს ზომის მართვა','Make selected decoration smaller':'მონიშნული სათამაშოს დაპატარავება','Make selected decoration larger':'მონიშნული სათამაშოს გადიდება',
 'Star':'ვარსკვლავი','Dove':'მტრედი','Bow':'ბაფთა','Bell':'ზარი','Snowflake':'ფიფქი','Gift box':'საჩუქრის ყუთი','Heart':'გული','Snowman':'თოვლის კაცი','Santa':'სანტა','Toy drum':'სათამაშო დოლი','Toy train':'სათამაშო მატარებელი','Teddy bear':'დათუნია','Nutcracker doll':'მაკნატუნა','Rocking horse':'საქანელა ცხენი','Toy car':'სათამაშო მანქანა','Toy airplane':'სათამაშო თვითმფრინავი','Toy robot':'სათამაშო რობოტი','Toy dinosaur':'სათამაშო დინოზავრი','Toy elephant':'სათამაშო სპილო','Toy rabbit':'სათამაშო კურდღელი','Doll':'თოჯინა','Toy rocket':'სათამაშო რაკეტა','Toy sailboat':'სათამაშო იალქნიანი ნავი','Toy trumpet':'სათამაშო საყვირი','Spinning top':'ბზრიალა','Candy':'კანფეტი','Snow globe':'თოვლის ბურთი','Toy house':'სათამაშო სახლი','Christmas mitten':'საშობაო ხელთათმანი','Yo-yo':'იო-იო',
 'Selected decoration size':'მონიშნული სათამაშოს ზომა','Light bulb size':'ნათურის ზომა',
 'Tap a decoration, then tap the tree, or drag it on. Drag one off the picture to remove it.':'აირჩიე სათამაშო და დააჭირე ნაძვის ხეს, ან გადაათრიე ხეზე. მოსაშორებლად გადაათრიე სურათის გარეთ.',
@@ -27,7 +27,7 @@ function applyLanguage(){
  $('lightSizeLabel').textContent=T('Light bulb size');
  $('sizeDown').textContent=T('− Smaller');$('sizeUp').textContent=T('＋ Larger');
  $('lightsBtn').textContent=T('Lights');$('garlandBtn').textContent=T('Garland');$('undo').textContent=T('Undo');$('clear').textContent=T('Clear');$('rate').textContent=T('Rate my tree');
- $('stage').setAttribute('aria-label',T('Your Christmas tree'));
+ $('stage').setAttribute('aria-label',T('Your Christmas tree'));\n document.querySelector('.language-switch').setAttribute('aria-label',T('Choose language'));\n document.querySelector('.size-controls').setAttribute('aria-label',T('Decoration size controls'));\n $('sizeDown').setAttribute('aria-label',T('Make selected decoration smaller'));$('sizeUp').setAttribute('aria-label',T('Make selected decoration larger'));
  document.querySelectorAll('#tray button').forEach(b=>{const name=balls[b.dataset.t]?b.dataset.t+' ball':toyLabels[b.dataset.t]||b.dataset.t;const label=balls[b.dataset.t]?(lang==='ka'?'ბურთი':'ball'):T(name);b.title=label;b.setAttribute('aria-label',label)});
  document.querySelectorAll('.language-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
 }
