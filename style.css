@@ -45,3 +45,8 @@ dialog img{max-width:100%;max-height:46vh;border-radius:12px}
 #lightSize,#decorationSize{width:100%;min-width:0;accent-color:#d0253c}#decorationSize:disabled{opacity:.45}
 #lightSizeValue,#decorationSizeValue{min-width:3.5em;text-align:right;font-variant-numeric:tabular-nums}
 #items .selected{filter:drop-shadow(0 0 5px #ffd45a) drop-shadow(0 0 2px #fff)}
+
+/* Clean classic evergreen silhouette with a gentle animated sheen. */
+#tree{animation:pineGlow 4.5s ease-in-out infinite alternate;transform-origin:200px 470px}
+@keyframes pineGlow{from{filter:brightness(.97)}to{filter:brightness(1.06)}}
+@media(prefers-reduced-motion:reduce){#tree{animation:none}}
