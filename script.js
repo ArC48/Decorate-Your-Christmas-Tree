@@ -154,18 +154,58 @@ async function shareTree(score,title){
   if(d){keep.hidden=false;keep.onclick=()=>d.save({filename:file.name,data:blob}).catch(e=>{if(e.code!=='declined')failed()})}
   else if(!window.claude){keep.hidden=false;keep.onclick=()=>{const a=document.createElement('a');a.href=url;a.download=file.name;a.click()}}
 }
+// Rich, layered fir tree: individual boughs create a fuller natural silhouette.
+const branchRows = [
+  [94, 104, 25], [132, 153, 39], [174, 203, 54],
+  [220, 253, 70], [270, 306, 88], [324, 362, 108],
+  [380, 420, 130]
+];
+const boughs = branchRows.map(([y, tip, half], row) => {
+  const left = 200-half, right = 200+half;
+  const spread = half*.22;
+  return `
+    <path d="M200 ${y-20} Q${left+spread} ${y-9} ${left} ${tip}
+      Q${left+half*.48} ${tip-8} 200 ${tip+5}
+      Q${right-half*.48} ${tip-8} ${right} ${tip}
+      Q${right-spread} ${y-9} 200 ${y-20}Z"
+      fill="url(#firDeep)" stroke="#092f20" stroke-width="1.2"/>
+    <path d="M200 ${y-15} Q${left+spread} ${y-5} ${left+5} ${tip-5}
+      Q${left+half*.55} ${tip-12} 200 ${tip-3}
+      Q${right-half*.55} ${tip-12} ${right-5} ${tip-5}
+      Q${right-spread} ${y-5} 200 ${y-15}Z"
+      fill="url(#firLight)" opacity=".95"/>
+    <path d="M200 ${y-14} Q${left+spread} ${y-2} ${left+5} ${tip-7}
+      M200 ${y-14} Q${right-spread} ${y-2} ${right-5} ${tip-7}"
+      fill="none" stroke="#82ad72" stroke-width="2.1" stroke-linecap="round" opacity=".75"/>
+    <path d="M200 ${y-10}Q${left+half*.25} ${y+5} ${left+half*.36} ${tip-11}
+      M200 ${y-10}Q${right-half*.25} ${y+5} ${right-half*.36} ${tip-11}"
+      fill="none" stroke="#315f3c" stroke-width="3" opacity=".8"/>
+  `;
+}).join("");
+const needleSprays = Array.from({length:58}, (_,i) => {
+  const row = i%7, side = i%2 ? -1 : 1;
+  const y = 105 + row*48 + ((i*17)%25);
+  const x = 200 + side*(18 + row*14 + ((i*23)%35));
+  const len = 9 + (i%5)*2;
+  return `<path d="M${x} ${y}l${side*len} ${-len*.65}l${-side*len*.45} ${len*.8}l${side*len*.85} ${-len*.12}"
+    fill="none" stroke="${i%3===0?'#8bb47a':'#477b4d'}" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`;
+}).join("");
 let tree=`
 <defs>
- <linearGradient id="classicPine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0b4a2b"/><stop offset=".48" stop-color="#197044"/><stop offset="1" stop-color="#083b25"/></linearGradient>
- <linearGradient id="classicBranch" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b8750"/><stop offset="1" stop-color="#0b4a2d"/></linearGradient>
- <linearGradient id="classicTrunk" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4c2b18"/><stop offset=".5" stop-color="#8a5730"/><stop offset="1" stop-color="#452716"/></linearGradient>
+ <linearGradient id="firDeep" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#082f20"/><stop offset=".5" stop-color="#174d30"/><stop offset="1" stop-color="#092d20"/></linearGradient>
+ <linearGradient id="firLight" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#4d8650"/><stop offset=".48" stop-color="#285f39"/><stop offset="1" stop-color="#123d29"/></linearGradient>
+ <linearGradient id="firTrunk" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#392317"/><stop offset=".5" stop-color="#8a5a35"/><stop offset="1" stop-color="#382116"/></linearGradient>
+ <filter id="firShadow" x="-30%" y="-20%" width="160%" height="150%"><feGaussianBlur stdDeviation="3"/></filter>
 </defs>
-<path d="M184 414H216L222 474H178Z" fill="url(#classicTrunk)"/>
-<path d="M200 420v48" stroke="#b27a49" stroke-width="2" opacity=".45"/>
-<path d="M200 38L164 112H181L135 190H157L105 275H132L70 375Q65 388 83 388H317Q335 388 330 375L268 275H295L243 190H265L219 112H236Z" fill="url(#classicPine)" stroke="#073820" stroke-width="3" stroke-linejoin="round"/>
-<path d="M200 52L174 112H190L148 190H169L119 275H145L87 368Q83 378 98 378H302Q317 378 313 368L255 275H281L231 190H252L210 112H226Z" fill="none" stroke="#48a765" stroke-width="2" opacity=".45"/>
-<path d="M164 112Q200 135 236 112M135 190Q200 219 265 190M105 275Q200 312 295 275M70 375Q200 421 330 375" fill="none" stroke="#063a23" stroke-width="5" opacity=".65"/>
-<path d="M200 62l-7 18h14zM200 132l-12 23h24zM200 218l-17 28h34zM200 307l-22 34h44z" fill="#54a969" opacity=".5"/>
+<ellipse cx="200" cy="463" rx="55" ry="7" fill="#020e0a" opacity=".45" filter="url(#firShadow)"/>
+<path d="M185 398h30l7 75h-44z" fill="url(#firTrunk)"/>
+<path d="M200 404v61" stroke="#c18a58" stroke-width="2" opacity=".3"/>
+<path d="M200 24L180 83 188 79 165 132 176 126 145 184 158 177 125 238 140 229 102 298 121 289 78 362 101 352 62 421Q58 434 76 434H324Q342 434 338 421L299 352 322 362 279 289 298 298 260 229 275 238 242 177 255 184 224 126 235 132 212 79 220 83Z"
+ fill="url(#firDeep)" stroke="#092c1e" stroke-width="2"/>
+${boughs}
+<path d="M200 29v393" stroke="#a4c17e" stroke-width="1.2" opacity=".18"/>
+${needleSprays}
+<path d="M200 28l-3 10h6z" fill="#b2ce8e"/>
 `;
 $('tree').innerHTML=tree;
 // Layered snowfall: tiny distant flakes, crisp mid-ground crystals and soft close flakes.
