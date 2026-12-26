@@ -154,95 +154,25 @@ async function shareTree(score,title){
   if(d){keep.hidden=false;keep.onclick=()=>d.save({filename:file.name,data:blob}).catch(e=>{if(e.code!=='declined')failed()})}
   else if(!window.claude){keep.hidden=false;keep.onclick=()=>{const a=document.createElement('a');a.href=url;a.download=file.name;a.click()}}
 }
-// Rich, layered fir tree: individual boughs create a fuller natural silhouette.
-const branchRows = [
-  [94, 104, 25], [132, 153, 39], [174, 203, 54],
-  [220, 253, 70], [270, 306, 88], [324, 362, 108],
-  [380, 420, 130]
-];
-const boughs = branchRows.map(([y, tip, half], row) => {
-  const left = 200-half, right = 200+half;
-  const spread = half*.22;
-  return `
-    <path d="M200 ${y-20} Q${left+spread} ${y-9} ${left} ${tip}
-      Q${left+half*.48} ${tip-8} 200 ${tip+5}
-      Q${right-half*.48} ${tip-8} ${right} ${tip}
-      Q${right-spread} ${y-9} 200 ${y-20}Z"
-      fill="url(#firDeep)" stroke="#092f20" stroke-width="1.2"/>
-    <path d="M200 ${y-15} Q${left+spread} ${y-5} ${left+5} ${tip-5}
-      Q${left+half*.55} ${tip-12} 200 ${tip-3}
-      Q${right-half*.55} ${tip-12} ${right-5} ${tip-5}
-      Q${right-spread} ${y-5} 200 ${y-15}Z"
-      fill="url(#firLight)" opacity=".95"/>
-    <path d="M200 ${y-14} Q${left+spread} ${y-2} ${left+5} ${tip-7}
-      M200 ${y-14} Q${right-spread} ${y-2} ${right-5} ${tip-7}"
-      fill="none" stroke="#82ad72" stroke-width="2.1" stroke-linecap="round" opacity=".75"/>
-    <path d="M200 ${y-10}Q${left+half*.25} ${y+5} ${left+half*.36} ${tip-11}
-      M200 ${y-10}Q${right-half*.25} ${y+5} ${right-half*.36} ${tip-11}"
-      fill="none" stroke="#315f3c" stroke-width="3" opacity=".8"/>
-  `;
-}).join("");
-const needleSprays = Array.from({length:58}, (_,i) => {
-  const row = i%7, side = i%2 ? -1 : 1;
-  const y = 105 + row*48 + ((i*17)%25);
-  const x = 200 + side*(18 + row*14 + ((i*23)%35));
-  const len = 9 + (i%5)*2;
-  return `<path d="M${x} ${y}l${side*len} ${-len*.65}l${-side*len*.45} ${len*.8}l${side*len*.85} ${-len*.12}"
-    fill="none" stroke="${i%3===0?'#8bb47a':'#477b4d'}" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`;
-}).join("");
-let tree=`
-<defs>
- <linearGradient id="spruceBody" x1="0" y1="0" x2="1" y2="0">
-  <stop stop-color="#0b3427"/><stop offset=".38" stop-color="#1e5b3e"/><stop offset=".68" stop-color="#34754e"/><stop offset="1" stop-color="#092f24"/>
- </linearGradient>
- <linearGradient id="spruceLayer" x1="0" y1="0" x2=".25" y2="1">
-  <stop stop-color="#4f895c"/><stop offset=".5" stop-color="#286443"/><stop offset="1" stop-color="#0e3b2b"/>
- </linearGradient>
- <linearGradient id="spruceTrunk" x1="0" y1="0" x2="1" y2="0">
-  <stop stop-color="#452b1b"/><stop offset=".5" stop-color="#95643b"/><stop offset="1" stop-color="#402718"/>
- </linearGradient>
-</defs>
-<path d="M184 397h32l6 77h-44z" fill="url(#spruceTrunk)"/>
-<!-- Natural spruce: one continuous tapered form with soft, irregular branch layers -->
-<path d="M200 25
- C193 52 179 77 165 98 C173 96 181 91 188 84
- C173 111 151 133 126 149 C142 151 159 143 174 132
- C154 163 127 190 93 209 C115 216 139 204 160 188
- C133 226 99 257 59 277 C87 291 120 275 148 253
- C114 295 78 327 39 348 C74 365 113 344 145 318
- C119 359 85 391 61 407 C102 432 150 431 200 430
- C250 431 298 432 339 407 C315 391 281 359 255 318
- C287 344 326 365 361 348 C322 327 286 295 252 253
- C280 275 313 291 341 277 C301 257 267 226 240 188
- C261 204 285 216 307 209 C273 190 246 163 226 132
- C241 143 258 151 274 149 C249 133 227 111 212 84
- C219 91 227 96 235 98 C221 77 207 52 200 25Z"
- fill="url(#spruceBody)" stroke="#092f24" stroke-width="2"/>
-<!-- Broad soft boughs with gently uneven tips -->
-<g fill="url(#spruceLayer)" stroke="#164832" stroke-width="1.2" stroke-linejoin="round">
- <path d="M200 70Q182 99 151 120Q174 121 194 104Q176 139 137 160Q169 166 198 137Q169 179 113 205Q153 216 199 175Q161 227 85 268Q132 284 199 218Q158 274 63 333Q119 350 198 273Q165 332 91 395Q145 419 200 382Z"/>
- <path d="M200 70Q218 99 249 120Q226 121 206 104Q224 139 263 160Q231 166 202 137Q231 179 287 205Q247 216 201 175Q239 227 315 268Q268 284 201 218Q242 274 337 333Q281 350 202 273Q235 332 309 395Q255 419 200 382Z"/>
-</g>
-<!-- Soft branch ribbing and sparse needle marks -->
-<g fill="none" stroke-linecap="round">
- <g stroke="#86ad79" stroke-width="2" opacity=".66">
-  <path d="M198 91Q179 118 151 129M202 91Q221 118 249 129"/>
-  <path d="M197 145Q159 181 112 201M203 145Q241 181 288 201"/>
-  <path d="M197 203Q143 250 78 270M203 203Q257 250 322 270"/>
-  <path d="M197 272Q132 328 52 337M203 272Q268 328 348 337"/>
-  <path d="M197 346Q143 403 86 398M203 346Q257 403 314 398"/>
- </g>
- <g stroke="#0b3828" stroke-width="3" opacity=".8">
-  <path d="M193 117l-23 22m25 34-35 29m36 28-43 34m43 33-50 40m50 31-43 35"/>
-  <path d="M207 117l23 22m-25 34 35 29m-36 28 43 34m-43 33 50 40m-50 31 43 35"/>
- </g>
- <g stroke="#a3bf8b" stroke-width="1.3" opacity=".62">
-  <path d="M183 104l-13 11m24 4-15 13m-36 25-17 12m43-5-17 16m-48 35-20 12m50-5-21 19m-76 45-22 10m65 2-25 19m-74 44-23 8m72 4-28 17m-44 35-19 6"/>
-  <path d="M217 104l13 11m-24 4 15 13m36 25 17 12m-43-5 17 16m48 35 20 12m-50-5 21 19m76 45 22 10m-65 2 25 19m74 44 23 8m-72 4 28 17m44 35 19 6"/>
- </g>
-</g>
-<path d="M200 26l-4 17 4-5 4 5z" fill="#a5c48b"/>
-`;
+let seed=7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let tree='<path d="M182 420H218L224 468H176Z" fill="#6b3f22"/><path d="M191 428v36M206 424v40" stroke="#452611" stroke-width="3"/>';
+[[220,438,156],[176,376,134],[132,312,112],[92,250,90],[56,188,66]].forEach(([a,b,w],i)=>{
+  const n=10-i,tips=[];
+  let d=`M200 ${a}Q${200+w*.3} ${a+(b-a)*.7} ${200+w} ${b}`;
+  for(let k=1;k<=n;k++){
+    const x=200+w-2*w*k/n,y=b+(k<n?Math.sin(Math.PI*k/n)*14:0);
+    d+=`Q${x+w/n} ${y-24} ${x} ${y}`;tips.push([x,y]);
+  }
+  tree+=`<path d="${d}Q${200-w*.3} ${a+(b-a)*.7} 200 ${a}Z" fill="${['#0f4a2d','#155c39','#1c7047','#248353','#2d9660'][i]}" stroke="#0b3a23" stroke-width="2"/>`;
+  let needles='';
+  for(let k=0;k<60-i*8;k++){
+    const t=.3+rnd()*.65,y=a+(b-a)*t,x=200+(rnd()*2-1)*w*t*.75;
+    needles+=`M${x-6} ${y+6}L${x} ${y}L${x+6} ${y+6}`;
+  }
+  tree+=`<path d="${needles}" fill="none" stroke="#7bd89a" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>`;
+  tips.forEach(([x,y],k)=>{if(k<n-1&&k%2===i%2)tree+=`<path d="M${x-10} ${y-3}q10-10 20 0q-10 5-20 0z" fill="#f6f3ea" opacity=".9"/>`});
+});
 $('tree').innerHTML=tree;
 // Layered snowfall: tiny distant flakes, crisp mid-ground crystals and soft close flakes.
 let snowSeed=83;
