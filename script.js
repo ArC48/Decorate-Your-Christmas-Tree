@@ -199,19 +199,39 @@ async function shareTree(score,title){
   const pic=await picture(score,title).catch(()=>null);
   if(!pic){$('result').querySelector('p').textContent='The picture could not be made. Take a screenshot instead.';return}
   const {blob,url}=pic;
-  const text=`My Christmas tree scored ${score}/10. Can you beat it?`,u=encodeURIComponent(SITE),t=encodeURIComponent(text);
-  const links={WhatsApp:`https://wa.me/?text=${t}%20${u}`,Facebook:`https://www.facebook.com/sharer/sharer.php?u=${u}`,Instagram:'https://www.instagram.com/',X:`https://twitter.com/intent/tweet?text=${t}&url=${u}`,Telegram:`https://t.me/share/url?url=${u}&text=${t}`};
-  $('result').innerHTML=`<h2>Share your tree</h2><img src="${url}" alt="Your decorated tree with its score"><p id="note">Save the picture, then upload it to Instagram. On supported phones, use Share picture to send it directly.</p><div class="row"><button id="send" hidden>Share picture</button><button id="saveImg" hidden>Save picture</button></div><div class="row">${Object.entries(links).map(([n,h])=>`<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join('')}</div><div class="row"><button id="back">Keep decorating</button></div>`;
+  const message=`My Christmas tree scored ${score}/10. Can you beat it?`;
+  const site=encodeURIComponent(SITE),text=encodeURIComponent(message);
+  const icon={
+    facebook:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V13h2.8v8z"/></svg>',
+    messenger:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.2c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.2 1.9.4 2.9.4 5.6 0 10-4.1 10-9.2S17.6 2 12 2m1 12.4-2.6-2.8-5 2.8 5.5-5.9 2.7 2.8 4.9-2.8z"/></svg>',
+    instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.8" r="1.2" fill="currentColor"/></svg>',
+    whatsapp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.7 9.7 0 0 0-8.3 14.8L2.4 22l5.4-1.4A10 10 0 1 0 12 2m0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3.2.8.9-3.1-.2-.3A8 8 0 1 1 12 19.8m4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.1 7.1 0 0 1-1.3-1.6c-.1-.2 0-.3.1-.4l.4-.5.2-.4c.1-.1 0-.3 0-.4s-.5-1.3-.7-1.8-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3s-.8.8-.8 1.9.8 2.2.9 2.4a9.2 9.2 0 0 0 3.5 3.1c.5.2.9.4 1.2.5.5.2 1 .2 1.4.1.4-.1 1.4-.6 1.6-1.1s.2-1 .2-1.1-.2-.2-.4-.3"/></svg>',
+    other:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4m0 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4m0 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg>'
+  };
+  $('result').innerHTML=`<h2>Share your tree</h2><img src="${url}" alt="Your decorated tree with its score"><p id="note">Choose an app below. Instagram and Messenger may require you to save the picture and attach it in the app.</p><div class="share-grid">
+    <a class="share-option facebook" href="https://www.facebook.com/sharer/sharer.php?u=${site}" target="_blank" rel="noopener">${icon.facebook}<span>Facebook</span></a>
+    <a class="share-option messenger" href="https://www.messenger.com/" target="_blank" rel="noopener">${icon.messenger}<span>Messenger</span></a>
+    <a class="share-option instagram" href="https://www.instagram.com/" target="_blank" rel="noopener">${icon.instagram}<span>Instagram</span></a>
+    <a class="share-option whatsapp" href="https://wa.me/?text=${text}%20${site}" target="_blank" rel="noopener">${icon.whatsapp}<span>WhatsApp</span></a>
+    <button class="share-option other" id="otherShare" type="button">${icon.other}<span>Other</span></button>
+  </div><div class="row"><button id="saveImg">Save picture</button><button id="back">Keep decorating</button></div>`;
   $('back').onclick=()=>$('result').close();
-  const file=new File([blob],'my-christmas-tree.png',{type:'image/png'}),send=$('send'),keep=$('saveImg'),note=$('note');
-  const failed=()=>note.textContent='That did not work here. Press and hold (or right-click) the picture to save it.';
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-    send.hidden=false;
-    send.onclick=()=>navigator.share({files:[file],text:text+' '+SITE}).catch(e=>{if(e.name!=='AbortError')failed()});
-  }
+  const file=new File([blob],'my-christmas-tree.png',{type:'image/png'}),note=$('note');
+  const failed=()=>note.textContent='Sharing is unavailable here. Save the picture and attach it in your chosen app.';
+  $('otherShare').onclick=async()=>{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:'My Christmas tree',text:message+' '+SITE})}catch(e){if(e.name!=='AbortError')failed()}
+    }else if(navigator.share){
+      try{await navigator.share({title:'My Christmas tree',text:message,url:SITE})}catch(e){if(e.name!=='AbortError')failed()}
+    }else{
+      try{await navigator.clipboard.writeText(SITE);note.textContent='Your tree link was copied. Save the picture and share it in any app.'}catch(e){failed()}
+    }
+  };
   const d=await dl;
-  if(d){keep.hidden=false;keep.onclick=()=>d.save({filename:file.name,data:blob}).catch(e=>{if(e.code!=='declined')failed()})}
-  else if(!window.claude){keep.hidden=false;keep.onclick=()=>{const a=document.createElement('a');a.href=url;a.download=file.name;a.click()}}
+  $('saveImg').onclick=()=>{
+    if(d)d.save({filename:file.name,data:blob}).catch(e=>{if(e.code!=='declined')failed()});
+    else{const a=document.createElement('a');a.href=url;a.download=file.name;a.click()}
+  };
 }
 let seed=7;
 const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
