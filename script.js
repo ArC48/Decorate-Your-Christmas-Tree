@@ -177,7 +177,7 @@ $('flakes').innerHTML=Array.from({length:115},(_,i)=>{
  const duration=(depth>.78?5:8)+snowRand()*9,delay=-(snowRand()*duration),opacity=.22+depth*.68;
  const crystal=depth>.72&&i%3===0;
  const shape=crystal?`<path d="M${-r*2} 0H${r*2}M0 ${-r*2}V${r*2}M${-r*1.4} ${-r*1.4}L${r*1.4} ${r*1.4}M${-r*1.4} ${r*1.4}L${r*1.4} ${-r*1.4}" stroke="#fff" stroke-width=".75" stroke-linecap="round"/><circle r=".8" fill="#fff"/>`:`<circle r="${r}" fill="#fff"/>`;
- return `<g class="snowflake ${depth>.78?'near':'far'}" transform="translate(${x} ${y})" style="--drift:${drift}px;--duration:${duration}s;--delay:${delay}s;--snow-opacity:${opacity}">${shape}</g>`;
+ return `<g transform="translate(${x} ${y})"><g class="snowflake ${depth>.78?'near':'far'}" style="--drift:${drift}px;--duration:${duration}s;--delay:${delay}s;--snow-opacity:${opacity}">${shape}</g></g>`;
 }).join('')+Array.from({length:13},()=>{const x=12+snowRand()*376,y=30+snowRand()*440,r=5+snowRand()*10;return `<circle class="snow-bokeh" cx="${x}" cy="${y}" r="${r}" style="--duration:${9+snowRand()*9}s;--delay:-${snowRand()*12}s"/>`}).join('');
 const COL=['#ff5a6e','#ffe066','#6fd3ff','#7dff8a','#ff9cf0'];
 let bulbs=0;
