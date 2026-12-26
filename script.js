@@ -192,20 +192,64 @@ const needleSprays = Array.from({length:58}, (_,i) => {
 }).join("");
 let tree=`
 <defs>
- <linearGradient id="firDeep" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#082f20"/><stop offset=".5" stop-color="#174d30"/><stop offset="1" stop-color="#092d20"/></linearGradient>
- <linearGradient id="firLight" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#4d8650"/><stop offset=".48" stop-color="#285f39"/><stop offset="1" stop-color="#123d29"/></linearGradient>
- <linearGradient id="firTrunk" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#392317"/><stop offset=".5" stop-color="#8a5a35"/><stop offset="1" stop-color="#382116"/></linearGradient>
- <filter id="firShadow" x="-30%" y="-20%" width="160%" height="150%"><feGaussianBlur stdDeviation="3"/></filter>
+  <linearGradient id="pineBody" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#123e2a"/><stop offset=".42" stop-color="#28643c"/>
+    <stop offset=".72" stop-color="#39794a"/><stop offset="1" stop-color="#103a27"/>
+  </linearGradient>
+  <linearGradient id="pineBough" x1="0" y1="0" x2=".2" y2="1">
+    <stop stop-color="#57905a"/><stop offset=".42" stop-color="#316f43"/>
+    <stop offset="1" stop-color="#16452e"/>
+  </linearGradient>
+  <linearGradient id="pineShade" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#0b3021"/><stop offset="1" stop-color="#1b5032"/>
+  </linearGradient>
+  <linearGradient id="pineTrunk" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#442919"/><stop offset=".5" stop-color="#8a5b35"/><stop offset="1" stop-color="#3d2518"/>
+  </linearGradient>
 </defs>
-<ellipse cx="200" cy="463" rx="55" ry="7" fill="#020e0a" opacity=".45" filter="url(#firShadow)"/>
-<path d="M185 398h30l7 75h-44z" fill="url(#firTrunk)"/>
-<path d="M200 404v61" stroke="#c18a58" stroke-width="2" opacity=".3"/>
-<path d="M200 24L180 83 188 79 165 132 176 126 145 184 158 177 125 238 140 229 102 298 121 289 78 362 101 352 62 421Q58 434 76 434H324Q342 434 338 421L299 352 322 362 279 289 298 298 260 229 275 238 242 177 255 184 224 126 235 132 212 79 220 83Z"
- fill="url(#firDeep)" stroke="#092c1e" stroke-width="2"/>
-${boughs}
-<path d="M200 29v393" stroke="#a4c17e" stroke-width="1.2" opacity=".18"/>
-${needleSprays}
-<path d="M200 28l-3 10h6z" fill="#b2ce8e"/>
+<!-- trunk -->
+<path d="M185 397h30l7 78h-44z" fill="url(#pineTrunk)"/>
+<!-- soft, full evergreen silhouette -->
+<path d="M200 25
+ C188 48 177 68 171 89
+ C155 103 146 120 141 140
+ C121 155 110 178 105 198
+ C83 218 74 244 70 266
+ C50 291 49 320 57 340
+ C38 363 47 391 69 405
+ C87 424 126 430 200 430
+ C274 430 313 424 331 405
+ C353 391 362 363 343 340
+ C351 320 350 291 330 266
+ C326 244 317 218 295 198
+ C290 178 279 155 259 140
+ C254 120 245 103 229 89
+ C223 68 212 48 200 25Z" fill="url(#pineBody)" stroke="#0d3524" stroke-width="2"/>
+<!-- broad overlapping branch tiers -->
+<g fill="url(#pineBough)" stroke="#17452d" stroke-width="1.3" stroke-linejoin="round">
+ <path d="M200 53C188 73 177 87 158 101C169 104 178 101 185 96C174 112 159 123 139 132C155 137 171 130 183 120C171 141 151 155 125 166C145 174 167 161 184 148C168 176 144 193 112 207C139 218 166 198 187 180C165 215 133 236 96 251C130 268 164 239 190 218C165 256 126 280 83 294C120 314 163 285 193 259C164 304 119 331 68 344C113 368 164 336 197 306C172 354 132 380 91 394C126 415 169 406 200 388C231 406 274 415 309 394C268 380 228 354 203 306C236 336 287 368 332 344C281 331 236 304 207 259C237 285 280 314 317 294C274 280 235 256 210 218C236 239 270 268 304 251C267 236 235 215 213 180C234 198 261 218 288 207C256 193 232 176 216 148C233 161 255 174 275 166C249 155 229 141 217 120C229 130 245 137 261 132C241 123 226 112 215 96C222 101 231 104 242 101C223 87 212 73 200 53Z"/>
+</g>
+<!-- inner branch shadows give depth without making it busy -->
+<g fill="none" stroke="url(#pineShade)" stroke-width="5" stroke-linecap="round" opacity=".72">
+ <path d="M200 88Q179 117 151 128M200 88Q221 117 249 128"/>
+ <path d="M200 145Q168 181 127 196M200 145Q232 181 273 196"/>
+ <path d="M200 211Q158 255 102 273M200 211Q242 255 298 273"/>
+ <path d="M200 278Q151 328 83 348M200 278Q249 328 317 348"/>
+ <path d="M200 345Q159 388 111 399M200 345Q241 388 289 399"/>
+</g>
+<!-- restrained needle texture, following the branch tiers -->
+<g fill="none" stroke-linecap="round" opacity=".72">
+ <g stroke="#83ad70" stroke-width="1.6">
+  <path d="M184 93l-13 8m22-1-13 12m-28 18-15 6m35-3-15 13m-30 28-17 8m39-1-18 15m-35 34-18 9m42-1-20 17m-48 42-20 8m48 0-23 17m-54 42-20 6m51 0-25 16m-26 31-19 4m52 2-22 11"/>
+  <path d="M216 93l13 8m-22-1 13 12m28 18 15 6m-35-3 15 13m30 28 17 8m-39-1 18 15m35 34 18 9m-42-1 20 17m48 42 20 8m-48 0 23 17m54 42 20 6m-51 0 25 16m26 31 19 4m-52 2 22 11"/>
+ </g>
+ <g stroke="#0d3926" stroke-width="2">
+  <path d="M190 119l-15 12m15 52-24 18m24 53-31 22m31 55-35 25m35 33-27 20"/>
+  <path d="M210 119l15 12m-15 52 24 18m-24 53 31 22m-31 55 35 25m-35 33 27 20"/>
+ </g>
+</g>
+<!-- top sprig -->
+<path d="M200 26l-4 23 4-8 4 8z" fill="#83ad70"/>
 `;
 $('tree').innerHTML=tree;
 // Layered snowfall: tiny distant flakes, crisp mid-ground crystals and soft close flakes.
