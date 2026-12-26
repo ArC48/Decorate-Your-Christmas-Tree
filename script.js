@@ -2,10 +2,10 @@ const $=id=>document.getElementById(id),svg=$('stage');
 const balls={red:'#e0273f',gold:'#f5bd2e',blue:'#2f7be0',purple:'#9a52d6',silver:'#cfd8e3',green:'#2fae5a',pink:'#ff6fb5',orange:'#ff8c2e',teal:'#18b8b0',white:'#f4f7fb'};
 const emo={star:'⭐',angel:'👼',bow:'🎀',bell:'🔔',candy:'🍭',cookie:'🍪',stocking:'🧦',snowflake:'❄️',candle:'🕯️',reindeer:'🦌',present:'🎁',teddy:'🧸',heart:'❤️',snowman:'⛄',santa:'🎅',drum:'🥁',train:'🚂',apple:'🍎',penguin:'🐧',donut:'🍩',crown:'👑',dove:'🕊️'};
 const art=t=>balls[t]?`<rect x="-4" y="-17" width="8" height="6" rx="1" fill="#e8d9a0"/><circle r="13" fill="${balls[t]}"/><circle cx="-4" cy="-5" r="3.5" fill="#fff" opacity=".65"/><path d="M-12 4Q0 10 12 4" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>`:`<text text-anchor="middle" dominant-baseline="central" font-size="27">${emo[t]}</text>`;
-let items=[],past=[],sel='red',drag=null;
+let items=[],past=[],sel='red',drag=null,selectedItem=null,activeItem=null;
 const save=()=>past.push(JSON.stringify(items));
 const at=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
-function draw(){$('items').innerHTML=items.map((d,i)=>`<g data-i="${i}" class="${d.top?'glow':''}" transform="translate(${d.x} ${d.y}) scale(${d.top?1.8:d.t==='present'?1.7:1})">${art(d.t)}</g>`).join('')}
+function draw(){$('items').innerHTML=items.map((d,i)=>{const base=d.top?1.8:d.t==='present'?1.7:1;return `<g data-i="${i}" class="${d.top?'glow ':''}${d===selectedItem?'selected':''}" transform="translate(${d.x} ${d.y}) scale(${base*(d.s||1)})">${art(d.t)}</g>`}).join('');$('sizeDown').disabled=!selectedItem;$('sizeUp').disabled=!selectedItem}
 function pick(t){sel=t;document.querySelectorAll('#tray button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
 Object.keys({...balls,...emo}).forEach(t=>{
   const b=document.createElement('button');
@@ -20,7 +20,8 @@ Object.keys({...balls,...emo}).forEach(t=>{
 svg.onpointerdown=e=>{
   e.preventDefault();save();
   const g=e.target.closest('[data-i]'),p=at(e);
-  items.push(g?items.splice(+g.dataset.i,1)[0]:{t:sel,x:p.x,y:p.y});
+  activeItem=g?items.splice(+g.dataset.i,1)[0]:{t:sel,x:p.x,y:p.y};
+  items.push(activeItem);
   drag={on:true};
   svg.setPointerCapture(e.pointerId);
   draw();
@@ -42,9 +43,10 @@ function drop(e){
       items=items.filter(o=>o===d||!o.top);
       d.x=200;d.y=56;d.top=true;
     }
+    selectedItem=items.includes(d)?d:null;
     draw();
   }
-  drag=null;
+  drag=null;activeItem=null;
 }
 addEventListener('pointerup',drop);
 addEventListener('pointercancel',drop);
@@ -54,6 +56,10 @@ function toggle(id,on){$(id).setAttribute('display',on?'inline':'none');$(id+'Bt
 function clearTree(){save();items=[];draw()}
 $('clear').onclick=clearTree;
 $('undo').onclick=()=>{if(past.length){items=JSON.parse(past.pop());draw()}};
+function resizeSelected(delta){if(!selectedItem||!items.includes(selectedItem))return;save();selectedItem.s=Math.max(.45,Math.min(2.5,(selectedItem.s||1)+delta));draw()}
+$('sizeDown').onclick=()=>resizeSelected(-.15);
+$('sizeUp').onclick=()=>resizeSelected(.15);
+$('lightSize').oninput=e=>{const factor=Number(e.target.value)/100;$('lightSizeValue').textContent=e.target.value+'%';document.querySelectorAll('#lights .bulb circle').forEach((c,i)=>c.setAttribute('r',i%2===0?9*factor:3.6*factor))};
 const inTree=d=>[[60,200,70],[130,310,105],[220,440,152]].some(([a,b,w])=>d.y>=a-8&&d.y<=b+8&&Math.abs(d.x-200)<=w*(d.y-a)/(b-a)+12);
 $('rate').onclick=()=>{
   const on=items.filter(d=>!d.top&&inTree(d)),n=on.length;
