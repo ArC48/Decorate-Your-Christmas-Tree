@@ -232,7 +232,7 @@ const leaderboardPlayers=[
 function renderLeaderboard(){
  const entries=leaderboardPlayers.map(p=>({...p}));
  if(bestScore>=6)entries.push({name:T('You'),score:bestScore,isUser:true});
- entries.sort((a,b)=>b.score-a.score);
+ entries.sort((a,b)=>b.score-a.score||Number(!!b.isUser)-Number(!!a.isUser));
  $('leaderboardList').innerHTML=entries.slice(0,10).map((p,i)=>
   `<li class="${p.isUser?'your-rank':''}"><span class="rank-number">${i+1}</span><span class="player-name">${p.name}</span><strong>${p.score.toFixed(1)}</strong></li>`
  ).join('');
