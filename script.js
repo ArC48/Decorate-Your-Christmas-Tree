@@ -207,7 +207,8 @@ function judgeTree(){
 ["იდეალური პატარა ზღაპარია. ელფებს სიტყვები არ ჰყოფნით.","ეს ნაძვის ხე ჩრდილოეთ პოლუსის დიდ დარბაზს ეკუთვნის.","სადღესასწაულო ჰარმონია უნაკლოა. თვით სანტაც აღფრთოვანებული დარჩებოდა.","შენ ნაძვის ხე კი არ მორთე — საშობაო შედევრი შექმენი.","ჯადოსნობა ირგვლივ იღვრება. რა საოცარი ნაძვის ხეა!","ბალანსის, სილამაზისა და საშობაო სულის ნამდვილი ზეიმია.","ელფებს რჩევები ამოეწურათ. მხოლოდ ტაში დარჩა.","ეს ის ნაძვის ხეა, რომლის გარშემოც ადამიანები იკრიბებიან და მოგონებებს ქმნიან.","უბრალოდ დიდებულია. შენ ეს სეზონი გააბრწყინე.","ათი ქულიდან ათი — ნამდვილი საშობაო საოცრება!"]];
   const phraseTier=n===0?0:score<3?1:score<5?2:score<7?3:score<8?4:score<9?5:6;
   const phrases=phrasePools[phraseTier];
-  const phraseIndex=Math.floor(Math.random()*phrases.length);\n  const phrase=lang==='ka'?phrasePoolsKa[phraseTier][phraseIndex]:phrases[phraseIndex];
+  const phraseIndex=Math.floor(Math.random()*phrases.length);
+  const phrase=lang==='ka'?phrasePoolsKa[phraseTier][phraseIndex]:phrases[phraseIndex];
   const stars=Math.round(score/2),worst=[...rows].sort((a,b)=>a[1]-b[1])[0];
   let tip=worst[1]>=9?T('Beautifully done. Only tiny refinements remain.'):T(worst[3]);
   if(floating)tip+=' '+T('Decorations outside the tree cost points.');
@@ -321,4 +322,7 @@ $('lights').innerHTML=[[178,108,200,128,222,104],[160,146,200,172,242,142],[144,
   return h;
 }).join('');
 pick('red');
-\n\ndocument.querySelectorAll('.language-switch button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('christmas-tree-language',lang)}catch(e){}applyLanguage()}));\napplyLanguage();\n
+
+
+document.querySelectorAll('.language-switch button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('christmas-tree-language',lang)}catch(e){}applyLanguage()}));
+applyLanguage();
