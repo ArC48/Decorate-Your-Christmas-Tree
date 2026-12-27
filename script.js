@@ -341,6 +341,14 @@ $('lights').innerHTML=[[178,108,200,128,222,104],[160,146,200,172,242,142],[144,
   return h;
 }).join('');
 pick('red');
+// Brief opening title card
+const intro=document.createElement('div');
+intro.id='introPopup';
+intro.textContent='გვანცა გვრიტიშვილის თამაში';
+intro.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,15,28,.78);backdrop-filter:blur(5px);color:#fff;text-align:center;font-family:Fredoka, sans-serif;font-size:clamp(25px,6vw,42px);font-weight:600;text-shadow:0 3px 14px #000;opacity:1;transition:opacity .35s ease;';
+document.body.appendChild(intro);
+setTimeout(()=>{intro.style.opacity='0';setTimeout(()=>intro.remove(),380)},5000);
+
 
 
 document.querySelectorAll('.language-switch button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('christmas-tree-language',lang)}catch(e){}applyLanguage()}));
